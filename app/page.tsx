@@ -1,10 +1,716 @@
-cat << 'EOF' > app/page.tsx
 'use client';
 
 import { useState } from 'react';
-import { RACKETS_DB, STRINGS_DB, RacketItem } from '../data/badmintonData';
 
-// ==================== 統一細線運動圖示元件 (取代所有 Emoji) ====================
+interface WeightSpec {
+  weight: '3U' | '4U' | '5U';
+  balancePoint: string;
+  maxTension: string;
+  swingNote: string;
+}
+
+interface StringPairing {
+  stringName: string;
+  tension: string;
+  tag: string;
+  note: string;
+}
+
+interface RacketItem {
+  id: string;
+  brand: 'Yonex' | 'VICTOR' | 'Li-Ning' | 'Fleet' | 'Mizuno' | 'JNICE';
+  series: string;
+  name: string;
+  generation: string;
+  level: 'ENTRY' | 'MID' | 'PRO';
+  levelTag: string;
+  style: 'Attack' | 'Speed' | 'Balanced' | 'Control';
+  styleTag: string;
+  stiffnessScore: number; // 1-10
+  headHeavyScore: number; // 1-10
+  entryDifficulty: number; // 1-5
+  priceMin: number;
+  priceMax: number;
+  priceRange: string;
+  frameType: string;
+  accentColor: string;
+  availableWeights: WeightSpec[];
+  stringPairings: StringPairing[];
+  suitableFor: string;
+  notRecommendedFor: string;
+  alternatives: string[];
+  summary: string;
+  updatedAt: string;
+}
+
+interface StringItem {
+  id: string;
+  brand: 'Yonex' | 'VICTOR' | 'Kizuna' | 'Kawasaki' | 'Gosen' | 'Li-Ning' | 'Mizuno';
+  name: string;
+  gauge: string;
+  category: '高彈極速' | '硬彈進攻' | '控球持球' | '耐打長青';
+  repulsion: number;
+  durability: number;
+  sound: number;
+  colors: string[];
+  desc: string;
+}
+
+const RACKETS_DB: RacketItem[] = [
+  {
+    id: 'yy-ax77p',
+    brand: 'Yonex',
+    series: 'ASTROX 天斧',
+    name: 'Astrox 77 Pro',
+    generation: '2022 二代 Pro',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Balanced',
+    styleTag: '攻守均衡連貫',
+    stiffnessScore: 6,
+    headHeavyScore: 7,
+    entryDifficulty: 3,
+    priceMin: 4700,
+    priceMax: 5100,
+    priceRange: 'NT$ 4,700 - 5,100',
+    frameType: '破風盒型複合框 (Aero-Box)',
+    accentColor: '#E11D48',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 298 mm', maxTension: '20 - 28 lbs', swingNote: '雙打混雙全能黃金配重，連貫順暢' },
+      { weight: '3U', balancePoint: '約 300 mm', maxTension: '21 - 29 lbs', swingNote: '單打或後場重砲手適用，球質更沉' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex BG-66 Ultimax', tension: '24 - 26 lbs', tag: '高彈主流', note: '放大中桿回彈優勢，高遠球與突擊出球極快' },
+      { stringName: 'Yonex Exbolt 65', tension: '25 - 27 lbs', tag: '控球耐打', note: '兼顧金屬高音與線床耐用度，連續下壓穩定' },
+    ],
+    suitableFor: '單雙打皆宜、希望兼顧進攻威力與中桿彈性借力的進階球友',
+    notRecommendedFor: '完全無發力基礎的純新手（建議先從 Play 或 Tour 級別入手）',
+    alternatives: ['vic-ars90k2', 'ln-axforce80', 'flt-w1000'],
+    summary: '全能型進攻旗艦代表作，中桿彈性與容錯率在職業拍中極為親民。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-ax88dp-3',
+    brand: 'Yonex',
+    series: 'ASTROX 天斧',
+    name: 'Astrox 88D Pro (第三代)',
+    generation: '2024 三代新款',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '後場重殺壓制',
+    stiffnessScore: 8,
+    headHeavyScore: 9,
+    entryDifficulty: 4,
+    priceMin: 5000,
+    priceMax: 5400,
+    priceRange: 'NT$ 5,000 - 5,400',
+    frameType: '加厚威力盒型框',
+    accentColor: '#1E293B',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 303 mm', maxTension: '20 - 28 lbs', swingNote: '雙打後場主流規格，下壓與連貫兼顧' },
+      { weight: '3U', balancePoint: '約 305 mm', maxTension: '21 - 29 lbs', swingNote: '純粹後場重砲配置，極度考驗腕力' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex BG-80', tension: '26 - 28 lbs', tag: '重殺神線', note: '粗糙塗層咬球直接，把重殺穿透力發揮到極致' },
+      { stringName: 'Yonex Exbolt 65', tension: '25 - 27 lbs', tag: '連貫進攻', note: '彌補頭重拍在平抽時的出球速度' },
+    ],
+    suitableFor: '雙打後場主攻手、單打進攻型選手，具備完整小臂內旋發力者',
+    notRecommendedFor: '手腕受過傷、或偏好雙打前場快速平抽封網的球友',
+    alternatives: ['vic-ryuga2p', 'ln-axforce80'],
+    summary: '專為雙打後場重殺與破防設計，第三代強化了拍框穩定與連續下壓節奏。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-ax88dp-2',
+    brand: 'Yonex',
+    series: 'ASTROX 天斧',
+    name: 'Astrox 88D Pro (第二代)',
+    generation: '2021 二代經典',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '重殺兼顧平抽',
+    stiffnessScore: 8,
+    headHeavyScore: 8,
+    entryDifficulty: 4,
+    priceMin: 4800,
+    priceMax: 5200,
+    priceRange: 'NT$ 4,800 - 5,200',
+    frameType: '破風盒型混合框',
+    accentColor: '#D97706',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 301 mm', maxTension: '20 - 28 lbs', swingNote: '二代拍框較流線，輪轉到前場依然靈活' },
+      { weight: '3U', balancePoint: '約 303 mm', maxTension: '21 - 29 lbs', swingNote: '單雙兼備重砲手首選' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex BG-80', tension: '25 - 27 lbs', tag: '硬彈紮實', note: '經典硬線配硬拍，落點指哪打哪' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '24 - 26 lbs', tag: '高彈脆響', note: '提升被動防守時的出球彈性' },
+    ],
+    suitableFor: '喜歡一拍重殺同時需要中前場輪轉靈活度的進階雙打球友',
+    notRecommendedFor: '力量較小的初學者',
+    alternatives: ['vic-ryuga2p', 'flt-w1000'],
+    summary: '相較三代更注重中後場轉換速度，在台灣市場依然極受歡迎。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-ax100zz',
+    brand: 'Yonex',
+    series: 'ASTROX 天斧',
+    name: 'Astrox 100ZZ',
+    generation: '2021 旗艦版',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '極限連貫點殺',
+    stiffnessScore: 10,
+    headHeavyScore: 9,
+    entryDifficulty: 5,
+    priceMin: 5400,
+    priceMax: 5900,
+    priceRange: 'NT$ 5,400 - 5,900',
+    frameType: '緊湊小拍面破風盒框',
+    accentColor: '#7F1D1D',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 303 mm', maxTension: '20 - 28 lbs', swingNote: '極細實心中桿，揮速極快但甜區集中' },
+      { weight: '3U', balancePoint: '約 305 mm', maxTension: '21 - 29 lbs', swingNote: '職業級極限門檻，需頂級爆發力' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex Exbolt 63', tension: '26 - 28 lbs', tag: '音速極彈', note: '搭配緊湊拍面打出極快閃腕點殺' },
+      { stringName: 'Yonex BG-80', tension: '26 - 28 lbs', tag: '重攻標配', note: '提供最直接無延遲的球頭回饋' },
+    ],
+    suitableFor: '校隊、甲乙組選手或爆發力極強、發力動作標準的進階高手',
+    notRecommendedFor: '初學者、中階休閒球友（拍面小且中桿特硬，打不彎容易震手）',
+    alternatives: ['vic-ryuga2p', 'yy-ax88dp-3'],
+    summary: '實心超細中桿代表作，揮拍風阻小、回彈極快，全資料庫操作門檻最高。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-nf800p',
+    brand: 'Yonex',
+    series: 'NANOFLARE 疾光',
+    name: 'Nanoflare 800 Pro',
+    generation: '2023 旗艦版',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Speed',
+    styleTag: '極速平抽反擊',
+    stiffnessScore: 8,
+    headHeavyScore: 3,
+    entryDifficulty: 4,
+    priceMin: 4900,
+    priceMax: 5300,
+    priceRange: 'NT$ 4,900 - 5,300',
+    frameType: '厚框高彈破風框',
+    accentColor: '#0F766E',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 288 mm', maxTension: '20 - 28 lbs', swingNote: '雙打前場與中場平抽大殺器，出球如閃電' },
+      { weight: '3U', balancePoint: '約 290 mm', maxTension: '21 - 29 lbs', swingNote: '增加平抽球質與防守擋殺穩定度' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex Exbolt 63', tension: '25 - 27 lbs', tag: '極速快彈', note: '將疾光系列的短促彈射感推向極致' },
+      { stringName: 'Yonex Aerobite', tension: '25 - 27 lbs', tag: '網前控制', note: '強化前場搓放與平抽變線精準度' },
+    ],
+    suitableFor: '雙打前場封網選手、擅長高速平抽擋與防守反擊的進階球友',
+    notRecommendedFor: '習慣依賴拍頭重量借力重殺的後場砲手',
+    alternatives: ['vic-ars100x', 'ln-bladex800'],
+    summary: '加厚拍框搭配頭輕設計，擊球瞬間彈射感極強，雙打平抽節奏極快。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-nf700p',
+    brand: 'Yonex',
+    series: 'NANOFLARE 疾光',
+    name: 'Nanoflare 700 Pro',
+    generation: '2024 旗艦版',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Speed',
+    styleTag: '輕快高彈控場',
+    stiffnessScore: 5,
+    headHeavyScore: 3,
+    entryDifficulty: 2,
+    priceMin: 4800,
+    priceMax: 5200,
+    priceRange: 'NT$ 4,800 - 5,200',
+    frameType: '寬幅流線破風框',
+    accentColor: '#4F46E5',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 290 mm', maxTension: '20 - 28 lbs', swingNote: '揮拍極輕巧、甜區大，連續防守與拉吊毫無負擔' },
+      { weight: '5U', balancePoint: '約 292 mm', maxTension: '19 - 27 lbs', swingNote: '女性球友與前場網前選手夢幻輕量配置' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex BG-66 Ultimax', tension: '23 - 25 lbs', tag: '輕鬆高彈', note: '輕輕一揮就能把球彈到後場底線' },
+      { stringName: 'Yonex Exbolt 65', tension: '24 - 26 lbs', tag: '穩定控球', note: '提升落點精準度與耐打性' },
+    ],
+    suitableFor: '重視揮拍輕快省力、雙打前場組織、女性球友或手腕需減負者',
+    notRecommendedFor: '追求重殺一拍釘地板的純力量型選手',
+    alternatives: ['vic-ars9000', 'jnc-white'],
+    summary: '兼具旗艦碳纖維質感與極高親和力，甜區寬廣、出球輕鬆省力。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-arc11p',
+    brand: 'Yonex',
+    series: 'ARCSABER 弓箭',
+    name: 'Arcsaber 11 Pro',
+    generation: '2022 旗艦版',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Control',
+    styleTag: '精準持球控場',
+    stiffnessScore: 7,
+    headHeavyScore: 5,
+    entryDifficulty: 3,
+    priceMin: 4900,
+    priceMax: 5300,
+    priceRange: 'NT$ 4,900 - 5,300',
+    frameType: '持球穩定盒型框',
+    accentColor: '#991B1B',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 295 mm', maxTension: '19 - 27 lbs', swingNote: '混雙與單雙全能控球神拍，包裹感極佳' },
+      { weight: '3U', balancePoint: '約 296 mm', maxTension: '20 - 28 lbs', swingNote: '擊球更紮實沉穩，適合拉吊突擊打法' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex Aerobite', tension: '24 - 26 lbs', tag: '神級控球', note: '弓箭系列＋AB雙色線，網前搓放與切球咬球極深' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '24 - 26 lbs', tag: '彈性補足', note: '增加後場高遠球與點殺的出球速度' },
+    ],
+    suitableFor: '擅長網前組織、切球調動、追求精準落點與穩定手感的球友',
+    notRecommendedFor: '喜歡極端頭重感重砲轟炸的選手',
+    alternatives: ['flt-pro3000', 'vic-ars100x'],
+    summary: '經典控球系列進化版，擊球瞬間線床包裹停留感清晰，落點極準。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-ax88g',
+    brand: 'Yonex',
+    series: 'ASTROX 天斧',
+    name: 'Astrox 88 Game',
+    generation: '2024 三代中階',
+    level: 'MID',
+    levelTag: '中階進階',
+    style: 'Attack',
+    styleTag: '親民進攻入門',
+    stiffnessScore: 5,
+    headHeavyScore: 7,
+    entryDifficulty: 2,
+    priceMin: 2300,
+    priceMax: 2600,
+    priceRange: 'NT$ 2,300 - 2,600',
+    frameType: '流線破風混合框',
+    accentColor: '#0284C7',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 298 mm', maxTension: '20 - 28 lbs', swingNote: '保留天斧頭重下壓感，但中桿更好打彎借力' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex BG-66 Ultimax', tension: '23 - 25 lbs', tag: '高彈順手', note: '彌補中階碳纖維反彈力，殺球清脆' },
+      { stringName: 'VICTOR VBS-66 Nano', tension: '23 - 25 lbs', tag: '高CP值', note: '彈性與耐打均衡的實戰搭配' },
+    ],
+    suitableFor: '預算兩千五左右、想體驗進攻拍手感但發力仍在成長的進階新手',
+    notRecommendedFor: '打 27 磅以上高張力的競技選手',
+    alternatives: ['jnc-white', 'flt-pro3000'],
+    summary: '天斧旗艦系列的親民版本，保有頭重下壓特性同時大幅降低上手門檻。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'yy-arc7p',
+    brand: 'Yonex',
+    series: 'ARCSABER 弓箭',
+    name: 'Arcsaber 7 Play',
+    generation: '2022 入門版',
+    level: 'ENTRY',
+    levelTag: '平價入門',
+    style: 'Control',
+    styleTag: '控球省力甜區大',
+    stiffnessScore: 3,
+    headHeavyScore: 5,
+    entryDifficulty: 1,
+    priceMin: 1350,
+    priceMax: 1550,
+    priceRange: 'NT$ 1,350 - 1,550',
+    frameType: '大甜區穩定盒框',
+    accentColor: '#CA8A04',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 293 mm', maxTension: '19 - 27 lbs', swingNote: '中桿軟彈、甜區寬廣，初學者第一支拍首選' },
+    ],
+    stringPairings: [
+      { stringName: 'Yonex BG-65', tension: '20 - 22 lbs', tag: '耐打首選', note: '粗線耐敲不易斷，低磅床墊效應輕鬆打遠' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '21 - 23 lbs', tag: '高彈省力', note: '適合力量較小的女生或新手借力' },
+    ],
+    suitableFor: '剛接觸羽球、重視甜區容錯率與輕鬆打高遠球的初學者',
+    notRecommendedFor: '揮拍速度快、需要硬中桿精準控球的進階球友',
+    alternatives: ['vic-tk9500', 'jnc-wind2000'],
+    summary: '全碳纖維入門標竿，容錯率極高、價格親民，買了不傷荷包。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'vic-ryuga2p',
+    brand: 'VICTOR',
+    series: 'THRUSTER 突擊',
+    name: 'Thruster Ryuga II Pro (龍牙二代 Pro)',
+    generation: '2023 選手旗艦',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '重砲連續進攻',
+    stiffnessScore: 8,
+    headHeavyScore: 9,
+    entryDifficulty: 4,
+    priceMin: 4800,
+    priceMax: 5200,
+    priceRange: 'NT$ 4,800 - 5,200',
+    frameType: '威力盒型進攻框',
+    accentColor: '#7C3AED',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 304 mm', maxTension: '≤ 31 lbs', swingNote: '懸浮核心人造柄濾震清脆，重殺極具爆發力' },
+      { weight: '3U', balancePoint: '約 306 mm', maxTension: '≤ 32 lbs', swingNote: '單打重砲天花板配置，下壓球質極重' },
+    ],
+    stringPairings: [
+      { stringName: 'VICTOR VBS-66 Nano', tension: '25 - 27 lbs', tag: '原廠高彈', note: '搭配懸浮科技柄打出極為清脆的爆裂殺球音' },
+      { stringName: 'Yonex BG-80', tension: '26 - 28 lbs', tag: '重殺標配', note: '線床硬挺不跑線，連續下壓精準' },
+    ],
+    suitableFor: '偏好後場重扣、喜歡清脆直接擊球回饋的進攻型球友',
+    notRecommendedFor: '初學者或手腕肌力不足者',
+    alternatives: ['yy-ax88dp-3', 'ln-axforce80'],
+    summary: '台灣最具代表性的進攻旗艦之一，耐高磅且重殺威力驚人。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'vic-ars100x',
+    brand: 'VICTOR',
+    series: 'AURASPEED 神速',
+    name: 'Auraspeed 100X (神速 100X)',
+    generation: '2022 旗艦版',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Speed',
+    styleTag: '全能高速連貫',
+    stiffnessScore: 7,
+    headHeavyScore: 5,
+    entryDifficulty: 3,
+    priceMin: 4700,
+    priceMax: 5100,
+    priceRange: 'NT$ 4,700 - 5,100',
+    frameType: '動力流體破風框',
+    accentColor: '#2563EB',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 295 mm', maxTension: '≤ 28 lbs', swingNote: '雙打全能神拍，平抽極快且後場突擊有力' },
+      { weight: '3U', balancePoint: '約 296 mm', maxTension: '≤ 29 lbs', swingNote: '單雙打皆可駕馭的沉穩速度拍' },
+    ],
+    stringPairings: [
+      { stringName: 'VICTOR VBS-63', tension: '25 - 27 lbs', tag: '極速高音', note: '超細線搭配破風框，平抽快擋速度極快' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '24 - 26 lbs', tag: '全能高彈', note: '出球俐落且後場借力順暢' },
+    ],
+    suitableFor: '雙打全能型選手、重視平抽連貫與突擊點殺的進階球友',
+    notRecommendedFor: '純粹喜歡超重拍頭慣性的單打拉吊型選手',
+    alternatives: ['yy-nf800p', 'ln-bladex800'],
+    summary: '兼具速度拍的揮速與全面拍的穩定度，台灣雙打圈口碑極佳。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'vic-ars90k2',
+    brand: 'VICTOR',
+    series: 'AURASPEED 神速',
+    name: 'Auraspeed 90K II (神速 90K 二代)',
+    generation: '2022 二代旗艦',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '破風重殺進攻',
+    stiffnessScore: 8,
+    headHeavyScore: 7,
+    entryDifficulty: 3,
+    priceMin: 4700,
+    priceMax: 5100,
+    priceRange: 'NT$ 4,700 - 5,100',
+    frameType: '高速破風進攻框',
+    accentColor: '#059669',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 299 mm', maxTension: '≤ 30 lbs', swingNote: '揮速像速度拍、殺球像進攻拍的經典代表' },
+      { weight: '3U', balancePoint: '約 301 mm', maxTension: '≤ 31 lbs', swingNote: '單雙兼備，下壓球質極具威脅' },
+    ],
+    stringPairings: [
+      { stringName: 'VICTOR VBS-66 Nano', tension: '25 - 27 lbs', tag: '進攻連貫', note: '兼顧突擊點殺爆發力與平抽彈性' },
+      { stringName: 'Yonex BG-80', tension: '25 - 27 lbs', tag: '硬彈重殺', note: '讓破風框的出球更加紮實不發飄' },
+    ],
+    suitableFor: '喜歡快速揮拍節奏、同時希望後場殺球有足夠下壓感的進階球友',
+    notRecommendedFor: '新手入門階段',
+    alternatives: ['yy-ax77p', 'flt-w1000'],
+    summary: '打破「速度拍殺球不重」的刻板印象，雙打輪轉進攻利器。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'vic-ars9000',
+    brand: 'VICTOR',
+    series: 'AURASPEED 神速',
+    name: 'Auraspeed 9000 (神速 9000)',
+    generation: '經典中階款',
+    level: 'MID',
+    levelTag: '中階進階',
+    style: 'Speed',
+    styleTag: '極速平抽防守',
+    stiffnessScore: 5,
+    headHeavyScore: 3,
+    entryDifficulty: 2,
+    priceMin: 1950,
+    priceMax: 2250,
+    priceRange: 'NT$ 1,950 - 2,250',
+    frameType: '極速全破風框',
+    accentColor: '#0EA5E9',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 288 mm', maxTension: '≤ 28 lbs', swingNote: '兩千元價位帶平抽防守性價比之王' },
+      { weight: '5U', balancePoint: '約 290 mm', maxTension: '≤ 27 lbs', swingNote: '超輕量設計，網前封網反應極快' },
+    ],
+    stringPairings: [
+      { stringName: 'VICTOR VBS-66 Nano', tension: '23 - 25 lbs', tag: '高彈順手', note: '輕鬆借力，平抽擋連貫流暢' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '22 - 24 lbs', tag: '清脆高彈', note: '提升高遠球輕鬆度' },
+    ],
+    suitableFor: '雙打愛好者、女性球友、預算兩千左右追求輕快揮拍者',
+    notRecommendedFor: '喜歡單打後場重砲扣殺的球友',
+    alternatives: ['jnc-white', 'yy-nf700p'],
+    summary: '全破風框大幅降低揮拍風阻，雙打防守反擊與平抽非常輕鬆。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'vic-tk9500',
+    brand: 'VICTOR',
+    series: 'CHALLENGE 挑戰者',
+    name: 'Challenge 9500 (TK-9500)',
+    generation: '國民長青款',
+    level: 'ENTRY',
+    levelTag: '平價入門',
+    style: 'Balanced',
+    styleTag: '國民耐打入門拍',
+    stiffnessScore: 4,
+    headHeavyScore: 6,
+    entryDifficulty: 1,
+    priceMin: 1180,
+    priceMax: 1380,
+    priceRange: 'NT$ 1,180 - 1,380',
+    frameType: '經典穩定盒型框',
+    accentColor: '#DC2626',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 296 mm', maxTension: '≤ 26 lbs', swingNote: '台灣羽球社團與學生最常見的國民入門神拍' },
+      { weight: '3U', balancePoint: '約 298 mm', maxTension: '≤ 27 lbs', swingNote: '拍框紮實耐敲，適合雙打混戰練習' },
+    ],
+    stringPairings: [
+      { stringName: 'VICTOR VBS-70', tension: '20 - 22 lbs', tag: '耐打標配', note: '高耐磨粗線，初學練習不易打斷' },
+      { stringName: 'Yonex BG-65', tension: '21 - 23 lbs', tag: '長青耐打', note: '穩定好打、性價比極高' },
+    ],
+    suitableFor: '學生族群、羽球社團新生、尋找第一支全碳纖維練習拍的球友',
+    notRecommendedFor: '追求高階細膩控球回饋的進階選手',
+    alternatives: ['yy-arc7p', 'jnc-wind2000'],
+    summary: '台灣銷量極高的國民入門拍，耐撞穩定、好借力，預算千元首選。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'ln-axforce80',
+    brand: 'Li-Ning',
+    series: 'AXFORCE 雷霆',
+    name: 'Axforce 80 (雷霆 80)',
+    generation: '選手旗艦款',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '高彈連續重攻',
+    stiffnessScore: 6,
+    headHeavyScore: 8,
+    entryDifficulty: 3,
+    priceMin: 4600,
+    priceMax: 5100,
+    priceRange: 'NT$ 4,600 - 5,100',
+    frameType: '箱型高彈進攻框',
+    accentColor: '#B91C1C',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 302 mm', maxTension: '≤ 30 lbs', swingNote: '中桿軟彈好借力，頭重下壓感極為順暢' },
+      { weight: '3U', balancePoint: '約 304 mm', maxTension: '≤ 31 lbs', swingNote: '重殺威力強大且具備出色吸震性' },
+    ],
+    stringPairings: [
+      { stringName: 'Li-Ning No.1 (1號線)', tension: '25 - 27 lbs', tag: '原廠高彈', note: '吸震佳且回彈極高，殺球聲音渾厚響亮' },
+      { stringName: 'Yonex BG-80', tension: '25 - 27 lbs', tag: '紮實進攻', note: '提升出球直接性與網前控制' },
+    ],
+    suitableFor: '喜歡頭重進攻拍、同時希望中桿有明顯鞭甩彈性與良好吸震感的球友',
+    notRecommendedFor: '偏好超硬中桿零形變手感的選手',
+    alternatives: ['yy-ax77p', 'vic-ars90k2'],
+    summary: '李寧雷霆系列代表作，兼具頭重殺球威力與極佳的擊球吸震舒適度。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'ln-bladex800',
+    brand: 'Li-Ning',
+    series: 'BLADEX 鋒影',
+    name: 'BladeX 800 (鋒影 800)',
+    generation: '速度旗艦款',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Speed',
+    styleTag: '雙打極速控場',
+    stiffnessScore: 7,
+    headHeavyScore: 3,
+    entryDifficulty: 3,
+    priceMin: 4600,
+    priceMax: 5000,
+    priceRange: 'NT$ 4,600 - 5,000',
+    frameType: '銳利破風速度框',
+    accentColor: '#0D9488',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 290 mm', maxTension: '≤ 30 lbs', swingNote: '雙打前場與平抽快攻利器，揮拍極度流暢' },
+    ],
+    stringPairings: [
+      { stringName: 'Li-Ning No.1 (1號線)', tension: '25 - 27 lbs', tag: '快彈高音', note: '平抽對抗反應極快，清脆響亮' },
+      { stringName: 'Yonex Exbolt 63', tension: '25 - 27 lbs', tag: '閃電出球', note: '進一步強化網前封網與點殺速度' },
+    ],
+    suitableFor: '雙打前場搶點、平抽快擋與防守反擊打法的進階球友',
+    notRecommendedFor: '單打後場純重砲打法',
+    alternatives: ['yy-nf800p', 'vic-ars100x'],
+    summary: '專為雙打高速節奏打造的速度旗艦，揮速快且吸震表現優異。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'flt-w1000',
+    brand: 'Fleet',
+    series: 'WOVEN 編織系列',
+    name: 'Woven 1000 EVO',
+    generation: 'EVO 進化旗艦',
+    level: 'PRO',
+    levelTag: '高階旗艦',
+    style: 'Attack',
+    styleTag: '破風穩定重攻',
+    stiffnessScore: 7,
+    headHeavyScore: 7,
+    entryDifficulty: 3,
+    priceMin: 3600,
+    priceMax: 4000,
+    priceRange: 'NT$ 3,600 - 4,000',
+    frameType: '八面破風穩定框',
+    accentColor: '#16382B',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 297 mm', maxTension: '20 - 28 lbs', swingNote: '台灣口碑神拍進化版，全拍編織碳纖維抗扭極佳' },
+      { weight: '3U', balancePoint: '約 299 mm', maxTension: '21 - 29 lbs', swingNote: '紮實穩重，單雙打進攻皆可勝任' },
+    ],
+    stringPairings: [
+      { stringName: 'Gosen G-Tone 5', tension: '24 - 26 lbs', tag: '金屬高音', note: '台灣球友經典組合，擊球紮實且金屬音震撼' },
+      { stringName: 'Yonex BG-80', tension: '25 - 27 lbs', tag: '重殺控制', note: '發揮高剛性編織拍框的精準落點' },
+    ],
+    suitableFor: '追求高抗扭紮實手感、高性價比旗艦性能的進階與校隊球友',
+    notRecommendedFor: '力氣較小的純新手',
+    alternatives: ['yy-ax77p', 'vic-ars90k2'],
+    summary: '台灣在地品牌旗艦代表作，以三千多價位提供超越同級的編織碳纖抗扭穩定度。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'flt-pro3000',
+    brand: 'Fleet',
+    series: 'PROFESSIONAL',
+    name: 'Professional 3000 VI',
+    generation: '第六代經典',
+    level: 'MID',
+    levelTag: '中階進階',
+    style: 'Control',
+    styleTag: '流體破風控球',
+    stiffnessScore: 5,
+    headHeavyScore: 5,
+    entryDifficulty: 2,
+    priceMin: 3000,
+    priceMax: 3400,
+    priceRange: 'NT$ 3,000 - 3,400',
+    frameType: '流體破風框',
+    accentColor: '#047857',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 292 mm', maxTension: '20 - 28 lbs', swingNote: '攻守轉換零負擔，適應期極短的全能中階拍' },
+    ],
+    stringPairings: [
+      { stringName: 'Kizuna Z63 Premium', tension: '23 - 25 lbs', tag: '日本高彈', note: '細線高回彈讓平衡拍也能輕鬆打出快球' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '23 - 25 lbs', tag: '均衡順手', note: '拉吊與網前控制極為穩定' },
+    ],
+    suitableFor: '喜歡拉吊突擊、雙打中前場輪轉與精準控球的社團與系隊球友',
+    notRecommendedFor: '追求極致頭重重殺的選手',
+    alternatives: ['yy-arc11p', 'jnc-white'],
+    summary: '台灣長青經典平衡拍系列，手感溫潤穩定，幾乎沒有適應門檻。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'jnc-white',
+    brand: 'JNICE',
+    series: '久奈司精選',
+    name: '白羽刃 (White Blade)',
+    generation: '熱銷中階款',
+    level: 'MID',
+    levelTag: '中階明星',
+    style: 'Speed',
+    styleTag: '高顏值雙向破風',
+    stiffnessScore: 5,
+    headHeavyScore: 5,
+    entryDifficulty: 2,
+    priceMin: 2500,
+    priceMax: 2850,
+    priceRange: 'NT$ 2,500 - 2,850',
+    frameType: '雙向破風框',
+    accentColor: '#64748B',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 292 mm', maxTension: '≤ 28 lbs', swingNote: '純白高顏值設計，雙向破風揮速極為流暢' },
+    ],
+    stringPairings: [
+      { stringName: 'Kizuna Z63 Premium', tension: '23 - 25 lbs', tag: '高彈脆響', note: '搭配高彈性中桿，平抽快擋輕鬆省力' },
+      { stringName: 'Yonex BG-66 Ultimax', tension: '23 - 25 lbs', tag: '全能配置', note: '兼顧網前手感與高遠球彈性' },
+    ],
+    suitableFor: '重視揮拍流暢度、喜歡高彈性中桿與純白外觀設計的球友',
+    notRecommendedFor: '習慣超硬中桿重砲扣殺的進階重殺手',
+    alternatives: ['vic-ars9000', 'flt-pro3000'],
+    summary: '台灣品牌高人氣中階明星拍，中桿彈性回饋清晰，平抽防守表現亮眼。',
+    updatedAt: '2026-12',
+  },
+  {
+    id: 'jnc-wind2000',
+    brand: 'JNICE',
+    series: '久奈司入門',
+    name: '追風 2000 (Wind Speed)',
+    generation: '入門超值款',
+    level: 'ENTRY',
+    levelTag: '平價入門',
+    style: 'Speed',
+    styleTag: '輕量破風入門',
+    stiffnessScore: 3,
+    headHeavyScore: 4,
+    entryDifficulty: 1,
+    priceMin: 1180,
+    priceMax: 1380,
+    priceRange: 'NT$ 1,180 - 1,380',
+    frameType: '全破風輕量框',
+    accentColor: '#0284C7',
+    availableWeights: [
+      { weight: '4U', balancePoint: '約 290 mm', maxTension: '≤ 26 lbs', swingNote: '全破風低風阻搭配軟中桿，新手揮拍零負擔' },
+    ],
+    stringPairings: [
+      { stringName: 'Kawasaki K-65 Rapid', tension: '20 - 22 lbs', tag: '平價高彈', note: '高性價比高彈線，輕鬆打出高遠球' },
+      { stringName: 'Yonex BG-65', tension: '20 - 22 lbs', tag: '耐打練習', note: '耐用不易斷線，適合初學頻繁擊球' },
+    ],
+    suitableFor: '力量較小的初學者、女性球友以及重視揮拍輕巧無負擔的新手',
+    notRecommendedFor: '高強度競技對抗',
+    alternatives: ['yy-arc7p', 'vic-tk9500'],
+    summary: '千元出頭高 CP 值破風入門拍，揮拍輕快、軟彈好借力。',
+    updatedAt: '2026-12',
+  },
+];
+
+const STRINGS_DB: StringItem[] = [
+  { id: 'yy-66um', brand: 'Yonex', name: 'BG-66 Ultimax (BG66UM)', gauge: '0.65 mm', category: '高彈極速', repulsion: 10, durability: 6, sound: 10, colors: ['耀目白', '螢光黃', '炫彩紅', '冰藍', '櫻花粉', '極光黑'], desc: '全球最受歡迎的高彈細線，擊球金屬音響亮，高遠球與殺球回彈極快。' },
+  { id: 'yy-65', brand: 'Yonex', name: 'BG-65', gauge: '0.70 mm', category: '耐打長青', repulsion: 7, durability: 10, sound: 7, colors: ['經典白', '曜石黑', '活力橘', '寶藍', '草綠', '螢光黃'], desc: '羽球界普及度最高的耐打粗線，耐用度頂級，適合新手與學校球隊。' },
+  { id: 'yy-exb63', brand: 'Yonex', name: 'Exbolt 63 (EXB63)', gauge: '0.63 mm', category: '高彈極速', repulsion: 10, durability: 7, sound: 10, colors: ['雪白', '炫光黃', '烈焰紅'], desc: '採用鍛造纖維，擁有超強耐久度與極快音速出球打感。' },
+  { id: 'yy-exb65', brand: 'Yonex', name: 'Exbolt 65 (EXB65)', gauge: '0.65 mm', category: '控球持球', repulsion: 9, durability: 8, sound: 9, colors: ['純白', '酷黑', '螢光綠'], desc: '高彈性與耐打兼具，提供優異的控球持球感與連貫性。' },
+  { id: 'yy-80', brand: 'Yonex', name: 'BG-80', gauge: '0.68 mm', category: '硬彈進攻', repulsion: 8, durability: 8, sound: 9, colors: ['珍珠白', '螢光黃', '深灰'], desc: '塗層帶有粗糙咬球感，硬挺紮實，重殺力量傳導極度直接。' },
+  { id: 'yy-ab', brand: 'Yonex', name: 'Aerobite (AB 雙色線)', gauge: '0.67 / 0.61 mm', category: '控球持球', repulsion: 9, durability: 7, sound: 9, colors: ['紅白雙色', '藍白雙色', '綠白雙色'], desc: '子母異徑塗層設計，咬球極深，網前搓放與切球落點精準。' },
+  { id: 'vic-66n', brand: 'VICTOR', name: 'VBS-66 Nano (VBS-66N)', gauge: '0.66 mm', category: '高彈極速', repulsion: 9, durability: 7, sound: 9, colors: ['象牙白', '螢光黃', '珊瑚粉', '賽道藍', '炫酷黑'], desc: '奈米碳纖維包裹技術，彈性佳且平抽快攻連貫順暢。' },
+  { id: 'vic-70', brand: 'VICTOR', name: 'VBS-70', gauge: '0.70 mm', category: '耐打長青', repulsion: 7, durability: 10, sound: 7, colors: ['純白', '螢光黃', '曜石黑', '海藍'], desc: '高集束尼龍芯體，耐磨耐打性能頂級，性價比極高。' },
+  { id: 'vic-63', brand: 'VICTOR', name: 'VBS-63', gauge: '0.63 mm', category: '高彈極速', repulsion: 10, durability: 6, sound: 10, colors: ['雪白', '亮黃', '玫紅'], desc: '超細線徑帶來清脆響亮的擊球音，出球乾淨俐落。' },
+  { id: 'kiz-z63', brand: 'Kizuna', name: 'Z63 Premium', gauge: '0.63 mm', category: '高彈極速', repulsion: 10, durability: 7, sound: 10, colors: ['高雅白', '螢光黃', '櫻桃紅', '冰雪藍'], desc: '日本製造頂級細線，以超高彈性與清脆高金屬音著稱。' },
+  { id: 'kaw-k65', brand: 'Kawasaki', name: 'K-65 Rapid', gauge: '0.65 mm', category: '高彈極速', repulsion: 8, durability: 7, sound: 8, colors: ['亮白', '螢光黃', '薄荷綠'], desc: '高性價比高彈線，回彈迅速，適合日常練習與進階平抽。' },
+  { id: 'gos-gt5', brand: 'Gosen', name: 'G-Tone 5 (GT5)', gauge: '0.65 mm', category: '硬彈進攻', repulsion: 9, durability: 8, sound: 10, colors: ['珍珠白', '螢光黃', '爆裂橘', '炫彩紫', '櫻花粉'], desc: '日本獨家 Micro Fusion 科技，金屬擊球音震撼，高彈爆發力強。' },
+  { id: 'ln-no1', brand: 'Li-Ning', name: 'No.1 (李寧 1 號線)', gauge: '0.65 mm', category: '高彈極速', repulsion: 10, durability: 7, sound: 9, colors: ['純白', '螢光黃', '中國紅', '薄荷綠', '酷黑'], desc: '吸震性佳、反彈力極高，深受雙打與進攻型球友喜愛。' },
+  { id: 'mz-ml65', brand: 'Mizuno', name: 'ML65 Smooth', gauge: '0.65 mm', category: '高彈極速', repulsion: 9, durability: 7, sound: 9, colors: ['雪白', '螢光黃', '珊瑚橘'], desc: '日本高彈科技塗層，出球乾淨俐落，平抽反應迅速。' },
+];
+
+// ==================== 統一細線運動圖示元件 ====================
 function IconRacket({ className = 'w-5 h-5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -70,17 +776,14 @@ function IconSliders({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
-// ==================== 統一規格拍框向量圖（統一角度、去背質感、品牌主色點綴） ====================
+// ==================== 統一規格拍框向量圖 ====================
 function RacketBlueprint({ accentColor = '#16382B', brand = 'Yonex' }: { accentColor?: string; brand?: string }) {
   return (
     <div className="relative w-28 h-36 mx-auto flex items-center justify-center select-none">
       <svg viewBox="0 0 120 160" className="w-full h-full drop-shadow-sm">
-        {/* 拍框外框 */}
         <ellipse cx="60" cy="48" rx="30" ry="38" fill="none" stroke="#1E293B" strokeWidth="4.5" />
-        {/* 拍框品牌塗裝強調色 */}
         <path d="M33 34 A 30 38 0 0 1 87 34" fill="none" stroke={accentColor} strokeWidth="5" strokeLinecap="round" />
         <path d="M36 68 A 30 38 0 0 0 84 68" fill="none" stroke={accentColor} strokeWidth="4" strokeLinecap="round" />
-        {/* 拍線網格 */}
         <g stroke="#94A3B8" strokeWidth="0.7" opacity="0.65">
           <line x1="42" y1="16" x2="42" y2="80" />
           <line x1="48" y1="12" x2="48" y2="84" />
@@ -96,12 +799,9 @@ function RacketBlueprint({ accentColor = '#16382B', brand = 'Yonex' }: { accentC
           <line x1="33" y1="62" x2="87" y2="62" />
           <line x1="38" y1="70" x2="82" y2="70" />
         </g>
-        {/* 三通 T-Joint */}
         <path d="M53 85 L67 85 L63 94 L57 94 Z" fill="#0F172A" />
-        {/* 中桿 Shaft */}
         <rect x="58" y="93" width="4" height="34" fill="#334155" />
         <rect x="58" y="104" width="4" height="8" fill={accentColor} />
-        {/* 前套與握柄 Grip */}
         <path d="M56 126 L64 126 L65 132 L55 132 Z" fill="#0F172A" />
         <rect x="54.5" y="132" width="11" height="23" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
         <rect x="54.5" y="152" width="11" height="4" rx="1" fill={accentColor} />
@@ -113,7 +813,7 @@ function RacketBlueprint({ accentColor = '#16382B', brand = 'Yonex' }: { accentC
   );
 }
 
-// ==================== 分段刻度條元件 (取代純文字「硬/頭重」) ====================
+// ==================== 分段刻度條元件 ====================
 function SegmentedMeter({
   label,
   value,
@@ -156,17 +856,14 @@ function SegmentedMeter({
 }
 
 export default function PaiMianV3Page() {
-  // 階段二：收斂為 5 個邊界清楚的主頁
   const [activeTab, setActiveTab] = useState<'home' | 'match' | 'database' | 'compare' | 'wiki'>('home');
-
-  // 單品詳情視窗 + U數切換
   const [detailRacket, setDetailRacket] = useState<RacketItem | null>(null);
   const [selectedDetailWeight, setSelectedDetailWeight] = useState<'3U' | '4U' | '5U'>('4U');
 
-  // 階段一 (3)：比較清單初始歸零！
+  // 比較清單初始歸零
   const [compareIds, setCompareIds] = useState<string[]>([]);
 
-  // 裝備資料庫：頁內分頁切換「羽球拍」與「羽球線」
+  // 裝備資料庫：頁內切換羽球拍 / 羽球線
   const [dbSubTab, setDbSubTab] = useState<'rackets' | 'strings'>('rackets');
   const [selectedBrand, setSelectedBrand] = useState<string>('ALL');
   const [selectedLevel, setSelectedLevel] = useState<string>('ALL');
@@ -190,25 +887,23 @@ export default function PaiMianV3Page() {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiReviewText, setAiReviewText] = useState('');
 
-  // 知識與情報分頁 + 手感配置矩陣
+  // 知識與情報 + 手感配置矩陣
   const [wikiSection, setWikiSection] = useState<'guide' | 'matrix' | 'news'>('guide');
   const [matrixRacketId, setMatrixRacketId] = useState<string>('yy-ax77p');
   const [matrixTension, setMatrixTension] = useState<number>(25);
   const [matrixStiffness, setMatrixStiffness] = useState<number>(6);
 
-  // 階段三：規格勘誤 / 許願新增型號表單
+  // 規格勘誤 / 許願新增型號表單
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [feedbackType, setFeedbackType] = useState<'wish' | 'fix'>('wish');
   const [feedbackContent, setFeedbackContent] = useState('');
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
-  // 開啟單品詳情視窗（自動預設選擇該拍的第一個可用 U 數）
   const openRacketDetail = (racket: RacketItem) => {
     setDetailRacket(racket);
     setSelectedDetailWeight(racket.availableWeights[0]?.weight || '4U');
   };
 
-  // 切換加入/移除比較（加入後停留在原頁，收進底部浮動比較列）
   const toggleCompare = (id: string) => {
     setCompareIds((prev) => {
       if (prev.includes(id)) return prev.filter((item) => item !== id);
@@ -217,7 +912,6 @@ export default function PaiMianV3Page() {
     });
   };
 
-  // ==================== 推薦引擎（規則篩選 + 量化規格評分） ====================
   const getMatchedResults = () => {
     const withinBudget = RACKETS_DB.filter((r) => r.priceMin <= answers.budget);
     const pool = withinBudget.length >= 3 ? withinBudget : RACKETS_DB;
@@ -311,15 +1005,13 @@ export default function PaiMianV3Page() {
     }
   };
 
-  // 首頁 4 支平衡代表拍（涵蓋 Yonex、VICTOR、Li-Ning、Fleet 與四種不同定位）
   const featuredHomeRackets = [
-    RACKETS_DB.find((r) => r.id === 'yy-ax77p')!, // Yonex 攻守均衡
-    RACKETS_DB.find((r) => r.id === 'vic-ars100x')!, // VICTOR 速度平抽
-    RACKETS_DB.find((r) => r.id === 'ln-axforce80')!, // Li-Ning 重攻進攻
-    RACKETS_DB.find((r) => r.id === 'vic-tk9500')!, // VICTOR 新手入門
+    RACKETS_DB.find((r) => r.id === 'yy-ax77p')!,
+    RACKETS_DB.find((r) => r.id === 'vic-ars100x')!,
+    RACKETS_DB.find((r) => r.id === 'ln-axforce80')!,
+    RACKETS_DB.find((r) => r.id === 'vic-tk9500')!,
   ];
 
-  // 資料庫篩選邏輯
   const filteredRackets = RACKETS_DB.filter((r) => {
     const matchBrand = selectedBrand === 'ALL' || r.brand === selectedBrand;
     const matchLevel = selectedLevel === 'ALL' || r.level === selectedLevel;
@@ -355,10 +1047,9 @@ export default function PaiMianV3Page() {
       }}
       className="min-h-screen flex flex-col justify-between pb-20"
     >
-      {/* ==================== 頂部導覽列（5 個邊界清楚的主頁） ==================== */}
+      {/* 頂部導覽列（5 個邊界清楚的主頁） */}
       <header className="sticky top-0 z-40 bg-[#F6F7F5]/95 backdrop-blur-md border-b border-slate-200/90">
         <div className="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          {/* 品牌識別 */}
           <button
             onClick={() => setActiveTab('home')}
             className="flex items-center space-x-2.5 text-left group"
@@ -374,7 +1065,6 @@ export default function PaiMianV3Page() {
             </div>
           </button>
 
-          {/* 五大核心導覽入口 */}
           <nav className="flex items-center space-x-1 sm:space-x-6 text-sm font-semibold overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             {[
               { id: 'home', label: '首頁' },
@@ -393,7 +1083,6 @@ export default function PaiMianV3Page() {
                 }`}
               >
                 <span>{item.label}</span>
-                {/* 階段一 (3)：初始為 0 時不顯示數字，加入球拍後才顯示徽章 */}
                 {item.id === 'compare' && compareIds.length > 0 && (
                   <span className="px-1.5 py-0.2 text-[10px] font-mono bg-[#16382B] text-white rounded-full">
                     {compareIds.length}
@@ -405,18 +1094,15 @@ export default function PaiMianV3Page() {
         </div>
       </header>
 
-      {/* ==================== 主要內容區 ==================== */}
+      {/* 主要內容區 */}
       <main className="max-w-6xl mx-auto px-5 py-8 sm:py-12 flex-1 w-full">
-        
-        {/* ==================== 1. 首頁：左右兩欄 Hero + 推薦結果預覽卡 + 均衡代表拍 ==================== */}
+        {/* ==================== 1. 首頁 ==================== */}
         {activeTab === 'home' && (
           <div className="space-y-16">
-            {/* Hero 第一屏：電腦版左右兩欄，手機版上下排列 */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-10 shadow-sm relative overflow-hidden">
-              {/* 右上角碳纖維細線裝飾 */}
               <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#16382B]/4 pointer-events-none" />
 
-              {/* 左欄：新手測驗分流 + 老手快速搜尋 */}
+              {/* 左欄 */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-[#16382B]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
@@ -432,7 +1118,6 @@ export default function PaiMianV3Page() {
                   整合台灣主流品牌實戰規格與量化評分。不懂中桿與平衡點也能透過 6 題快速測驗找到方向；進階球友可直接搜尋比較世代差異與配線配置。
                 </p>
 
-                {/* 主行動按鈕：統一改為「1 分鐘測出命定球拍（6 題）」 */}
                 <div className="flex flex-col sm:flex-row gap-3 pt-1">
                   <button
                     onClick={() => {
@@ -447,7 +1132,6 @@ export default function PaiMianV3Page() {
                   </button>
                 </div>
 
-                {/* 老手直達：快速搜尋框 */}
                 <div className="pt-2 max-w-lg">
                   <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
                     已鎖定目標型號？直接搜尋規格與台灣參考空拍價
@@ -480,7 +1164,7 @@ export default function PaiMianV3Page() {
                 </div>
               </div>
 
-              {/* 右欄：推薦結果預覽卡（讓訪客一進站就看到測驗成品價值） */}
+              {/* 右欄：推薦結果預覽卡 */}
               <div className="lg:col-span-5">
                 <div className="bg-gradient-to-b from-[#16382B] to-[#0F261D] text-white rounded-2xl p-6 shadow-xl border border-emerald-900/60 space-y-5 relative">
                   <div className="flex justify-between items-center border-b border-white/10 pb-3">
@@ -492,7 +1176,6 @@ export default function PaiMianV3Page() {
                     </span>
                   </div>
 
-                  {/* 球拍去背向量圖與型號 */}
                   <div className="flex items-center space-x-4">
                     <div className="w-24 h-28 bg-white/95 rounded-xl p-2 flex items-center justify-center shrink-0">
                       <RacketBlueprint accentColor="#E11D48" brand="Yonex" />
@@ -509,7 +1192,6 @@ export default function PaiMianV3Page() {
                     </div>
                   </div>
 
-                  {/* 4 項能力進度條 */}
                   <div className="grid grid-cols-2 gap-3 bg-black/25 p-3.5 rounded-xl border border-white/10 text-xs">
                     {[
                       { name: '進攻下壓', score: 8 },
@@ -529,7 +1211,6 @@ export default function PaiMianV3Page() {
                     ))}
                   </div>
 
-                  {/* 建議搭線與磅數 */}
                   <div className="flex justify-between items-center bg-white/10 px-3.5 py-2.5 rounded-xl text-xs">
                     <div>
                       <span className="text-slate-300 block text-[10px]">建議搭線與磅數</span>
@@ -547,7 +1228,7 @@ export default function PaiMianV3Page() {
               </div>
             </section>
 
-            {/* 首頁精選代表拍（品牌與定位均衡：Yonex / VICTOR / Li-Ning，涵蓋均衡/速度/重攻/新手） */}
+            {/* 首頁精選代表拍 */}
             <section className="space-y-5">
               <div className="flex flex-wrap justify-between items-end gap-2">
                 <div>
@@ -596,7 +1277,6 @@ export default function PaiMianV3Page() {
                             <h3 className="font-extrabold text-base text-[#16382B] line-clamp-1">{racket.name}</h3>
                           </div>
 
-                          {/* 第一層快篩規格：量化刻度條 */}
                           <div className="space-y-2 pt-1">
                             <SegmentedMeter
                               label="中桿硬度"
@@ -648,7 +1328,7 @@ export default function PaiMianV3Page() {
           </div>
         )}
 
-        {/* ==================== 2. 智慧選拍（6 題核心 + 2 題進階 + 一鍵全部加入比較） ==================== */}
+        {/* ==================== 2. 智慧選拍 ==================== */}
         {activeTab === 'match' && (
           <div className="max-w-3xl mx-auto">
             {quizStep <= 7 ? (
@@ -910,7 +1590,6 @@ export default function PaiMianV3Page() {
                 )}
               </div>
             ) : (
-              /* 推薦結果頁 + 「一鍵全部加入比較」按鈕 */
               (() => {
                 const matched = getMatchedResults();
                 const candidates = [
@@ -941,7 +1620,6 @@ export default function PaiMianV3Page() {
                           </p>
                         </div>
 
-                        {/* 階段二建議：一鍵全部加入比較 */}
                         <button
                           onClick={() => {
                             setCompareIds([matched.primary.id, matched.attackAlt.id, matched.agileAlt.id]);
@@ -1021,7 +1699,6 @@ export default function PaiMianV3Page() {
                       ))}
                     </div>
 
-                    {/* AI 教練個人化點評 */}
                     <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2 shadow-sm">
                       <div className="flex items-center space-x-2 text-sm font-extrabold text-[#16382B]">
                         <IconSparkles className="w-4 h-4 text-[#D4AF37]" />
@@ -1043,7 +1720,7 @@ export default function PaiMianV3Page() {
           </div>
         )}
 
-        {/* ==================== 3. 裝備資料庫（頁內切換羽球拍 / 羽球線 + 三層第一層快篩卡片） ==================== */}
+        {/* ==================== 3. 裝備資料庫 ==================== */}
         {activeTab === 'database' && (
           <div className="space-y-6">
             <div className="flex flex-wrap justify-between items-end gap-4">
@@ -1057,7 +1734,6 @@ export default function PaiMianV3Page() {
                 </p>
               </div>
 
-              {/* 羽球拍 / 羽球線 同頁分頁切換 */}
               <div className="flex bg-white p-1 rounded-xl border border-slate-200 shadow-xs">
                 <button
                   onClick={() => setDbSubTab('rackets')}
@@ -1080,7 +1756,6 @@ export default function PaiMianV3Page() {
 
             {dbSubTab === 'rackets' ? (
               <>
-                {/* 篩選控制列 */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-xs">
                   <div className="flex flex-wrap gap-2 items-center">
                     <span className="text-xs font-bold text-slate-400 mr-1">品牌：</span>
@@ -1148,7 +1823,6 @@ export default function PaiMianV3Page() {
                   </div>
                 </div>
 
-                {/* 第一層列表卡片：品牌、世代、重量標籤、硬度/頭重刻度條、參考空拍價 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredRackets.map((racket) => {
                     const isCompared = compareIds.includes(racket.id);
@@ -1185,7 +1859,6 @@ export default function PaiMianV3Page() {
                               </div>
                             </div>
 
-                            {/* 量化刻度條 */}
                             <div className="space-y-2.5">
                               <SegmentedMeter
                                 label="中桿硬度"
@@ -1235,7 +1908,6 @@ export default function PaiMianV3Page() {
                 </div>
               </>
             ) : (
-              /* 羽球線同頁篩選與色彩圖鑑 */
               <div className="space-y-6">
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
                   <div className="flex flex-wrap gap-2 items-center">
@@ -1313,7 +1985,7 @@ export default function PaiMianV3Page() {
           </div>
         )}
 
-        {/* ==================== 4. 球拍比較獨立主頁（含一鍵載入範本 & 自動差異高亮） ==================== */}
+        {/* ==================== 4. 球拍比較 ==================== */}
         {activeTab === 'compare' && (
           <div className="space-y-6">
             <div className="flex flex-wrap justify-between items-end gap-4">
@@ -1337,7 +2009,6 @@ export default function PaiMianV3Page() {
             </div>
 
             {comparedRackets.length === 0 ? (
-              /* 階段一 (3)：空狀態下提供「一鍵載入熱門對比範本」 */
               <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-5 shadow-xs">
                 <div className="w-12 h-12 rounded-2xl bg-slate-100 text-[#16382B] mx-auto flex items-center justify-center">
                   <IconScale className="w-6 h-6" />
@@ -1372,7 +2043,6 @@ export default function PaiMianV3Page() {
 
                 return (
                   <div className="space-y-6">
-                    {/* 自動差異摘要橫幅 */}
                     {comparedRackets.length >= 2 && (
                       <div className="bg-[#16382B] text-white p-5 rounded-2xl flex flex-wrap gap-4 items-center justify-between text-xs">
                         <div className="space-y-1">
@@ -1398,7 +2068,6 @@ export default function PaiMianV3Page() {
                       </div>
                     )}
 
-                    {/* 比較表格 */}
                     <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
@@ -1532,7 +2201,7 @@ export default function PaiMianV3Page() {
           </div>
         )}
 
-        {/* ==================== 5. 知識與情報（合併百科、手感矩陣、新品情報 + 型號可點擊連結） ==================== */}
+        {/* ==================== 5. 知識與情報 ==================== */}
         {activeTab === 'wiki' && (
           <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-8 shadow-xs">
             <div className="flex flex-wrap justify-between items-end gap-4 border-b border-slate-100 pb-4">
@@ -1765,7 +2434,7 @@ export default function PaiMianV3Page() {
         )}
       </main>
 
-      {/* ==================== 全站底部浮動比較列（加入 1–3 支後浮出，停留在原頁繼續瀏覽） ==================== */}
+      {/* 全站底部浮動比較列 */}
       {compareIds.length > 0 && activeTab !== 'compare' && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-[#16382B] text-white rounded-2xl px-4 py-3 shadow-2xl border border-emerald-700/80 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2 flex-wrap gap-y-1">
@@ -1805,9 +2474,9 @@ export default function PaiMianV3Page() {
         </div>
       )}
 
-      {/* ==================== 第二層：單品詳情視窗（可切換 3U/4U/5U、2-3組配線、同定位替代拍） ==================== */}
+      {/* 單品詳情視窗 */}
       {detailRacket && (
-        <div className="fixed inset-0 bg-black/55 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl">
             <div className="flex justify-between items-start border-b border-slate-100 pb-4">
               <div>
@@ -1830,7 +2499,6 @@ export default function PaiMianV3Page() {
               </button>
             </div>
 
-            {/* 圖片與量化能力刻度 */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
               <div className="sm:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-100">
                 <RacketBlueprint accentColor={detailRacket.accentColor} brand={detailRacket.brand} />
@@ -1842,7 +2510,6 @@ export default function PaiMianV3Page() {
               </div>
             </div>
 
-            {/* 依 3U / 4U / 5U 切換獨立規格 */}
             <div className="bg-[#F6F7F5] p-4 rounded-xl border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-[#16382B]">選擇重量版本檢視對應參數：</span>
@@ -1885,7 +2552,6 @@ export default function PaiMianV3Page() {
               })()}
             </div>
 
-            {/* 適合與不建議族群 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
                 <div className="font-extrabold text-emerald-950">適合族群</div>
@@ -1897,7 +2563,6 @@ export default function PaiMianV3Page() {
               </div>
             </div>
 
-            {/* 多組推薦配線與磅數 */}
             <div className="space-y-2 text-xs">
               <div className="font-extrabold text-[#16382B]">推薦羽球線與磅數搭配（{detailRacket.stringPairings.length} 組實戰方案）：</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1916,7 +2581,6 @@ export default function PaiMianV3Page() {
               </div>
             </div>
 
-            {/* 跨品牌同定位替代拍 */}
             {detailRacket.alternatives.length > 0 && (
               <div className="space-y-2 text-xs">
                 <div className="font-extrabold text-[#16382B]">跨品牌同定位替代拍（平替 / 競品參考）：</div>
@@ -1939,7 +2603,6 @@ export default function PaiMianV3Page() {
               </div>
             )}
 
-            {/* 購買通路與資料更新日 */}
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
               <div className="font-bold text-slate-800">台灣實體經銷與穿線參考：</div>
               <p>大台北地區（大翔羽球、一線花羽球）、中台灣（無差別體育）等認證經銷門市皆提供現場試揮與專業電腦穿線服務。</p>
@@ -1972,9 +2635,9 @@ export default function PaiMianV3Page() {
         </div>
       )}
 
-      {/* ==================== 規格勘誤 / 許願新增型號表單 Modal ==================== */}
+      {/* 規格勘誤 / 許願新增型號表單 */}
       {showFeedbackModal && (
-        <div className="fixed inset-0 bg-black/55 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
             <div className="flex justify-between items-center border-b border-slate-100 pb-3">
               <h3 className="text-lg font-extrabold text-[#16382B]">規格勘誤 ＆ 許願新增型號</h3>
@@ -2047,7 +2710,7 @@ export default function PaiMianV3Page() {
         </div>
       )}
 
-      {/* ==================== 頁尾（含資料最後更新日與勘誤/許願入口） ==================== */}
+      {/* 頁尾 */}
       <footer className="bg-[#16382B] text-slate-300 py-8 text-xs border-t border-emerald-950 mt-16">
         <div className="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="space-y-1 text-center sm:text-left">
@@ -2071,4 +2734,3 @@ export default function PaiMianV3Page() {
     </div>
   );
 }
-EOF
