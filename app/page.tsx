@@ -646,7 +646,7 @@ const RACKETS_DB: RacketItem[] = [
     priceMax: 2850,
     priceRange: 'NT$ 2,500 - 2,850',
     frameType: '雙向破風框',
-    accentColor: '#64748B',
+    accentColor: '#475569',
     availableWeights: [
       { weight: '4U', balancePoint: '約 292 mm', maxTension: '≤ 28 lbs', swingNote: '純白高顏值設計，雙向破風揮速極為流暢' },
     ],
@@ -799,14 +799,14 @@ function RacketBlueprint({ accentColor = '#16382B', brand = 'Yonex' }: { accentC
           <line x1="33" y1="62" x2="87" y2="62" />
           <line x1="38" y1="70" x2="82" y2="70" />
         </g>
-        <path d="M53 85 L67 85 L63 94 L57 94 Z" fill="#0F172A" />
+        <path d="M53 85 L67 85 L63 94 L57 94 Z" fill="#1E293B" />
         <rect x="58" y="93" width="4" height="34" fill="#334155" />
         <rect x="58" y="104" width="4" height="8" fill={accentColor} />
-        <path d="M56 126 L64 126 L65 132 L55 132 Z" fill="#0F172A" />
-        <rect x="54.5" y="132" width="11" height="23" rx="2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
+        <path d="M56 126 L64 126 L65 132 L55 132 Z" fill="#1E293B" />
+        <rect x="54.5" y="132" width="11" height="23" rx="2" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.2" />
         <rect x="54.5" y="152" width="11" height="4" rx="1" fill={accentColor} />
       </svg>
-      <span className="absolute bottom-0 right-0 text-[9px] font-mono tracking-wider uppercase px-1.5 py-0.5 bg-slate-900/80 text-white rounded">
+      <span className="absolute bottom-0 right-0 text-[10px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 bg-white border border-slate-300 text-slate-800 rounded shadow-2xs">
         {brand}
       </span>
     </div>
@@ -820,7 +820,7 @@ function SegmentedMeter({
   max = 10,
   lowText,
   highText,
-  accentClass = 'bg-[#16382B]',
+  accentClass = 'bg-emerald-700',
 }: {
   label: string;
   value: number;
@@ -831,23 +831,23 @@ function SegmentedMeter({
 }) {
   return (
     <div className="space-y-1">
-      <div className="flex justify-between items-center text-[11px]">
-        <span className="font-semibold text-slate-700">{label}</span>
-        <span className="font-mono font-bold text-slate-900">
-          {value}/{max}
+      <div className="flex justify-between items-center text-xs">
+        <span className="font-bold text-slate-800">{label}</span>
+        <span className="font-mono font-extrabold text-slate-900">
+          {value} / {max}
         </span>
       </div>
       <div className="grid grid-cols-10 gap-1">
         {Array.from({ length: max }).map((_, idx) => (
           <div
             key={idx}
-            className={`h-1.5 rounded-xs transition-all ${
+            className={`h-2 rounded-xs transition-all ${
               idx < value ? accentClass : 'bg-slate-200'
             }`}
           />
         ))}
       </div>
-      <div className="flex justify-between text-[9px] text-slate-400">
+      <div className="flex justify-between text-[10px] font-medium text-slate-500">
         <span>{lowText}</span>
         <span>{highText}</span>
       </div>
@@ -1039,33 +1039,26 @@ export default function PaiMianV3Page() {
     .filter((r): r is RacketItem => Boolean(r));
 
   return (
-    <div
-      style={{
-        backgroundImage:
-          'radial-gradient(rgba(22, 56, 43, 0.06) 1px, transparent 1px), linear-gradient(to right, rgba(22, 56, 43, 0.025) 1px, transparent 1px)',
-        backgroundSize: '20px 20px, 80px 80px',
-      }}
-      className="min-h-screen flex flex-col justify-between pb-20"
-    >
-      {/* 頂部導覽列（5 個邊界清楚的主頁） */}
-      <header className="sticky top-0 z-40 bg-[#F6F7F5]/95 backdrop-blur-md border-b border-slate-200/90">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4F6F5] text-slate-900 pb-20">
+      {/* 頂部導覽列 */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
         <div className="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => setActiveTab('home')}
             className="flex items-center space-x-2.5 text-left group"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#16382B] text-white flex items-center justify-center shadow-xs group-hover:bg-[#1f4d3b] transition">
-              <IconRacket className="w-4 h-4 text-[#D4AF37]" />
+            <div className="w-8 h-8 rounded-lg bg-emerald-800 text-white flex items-center justify-center shadow-xs group-hover:bg-emerald-700 transition">
+              <IconRacket className="w-4 h-4 text-amber-300" />
             </div>
             <div>
-              <div className="text-lg font-extrabold tracking-tight text-[#16382B] leading-none">
-                拍面 <span className="text-xs font-mono font-semibold text-slate-400 tracking-widest ml-1">PAIMIAN</span>
+              <div className="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                拍面 <span className="text-xs font-mono font-bold text-emerald-700 tracking-widest ml-1">PAIMIAN</span>
               </div>
-              <div className="text-[10px] text-slate-500 tracking-wider mt-0.5">BADMINTON GEAR LAB</div>
+              <div className="text-[10px] font-semibold text-slate-500 tracking-wider mt-0.5">BADMINTON GEAR LAB</div>
             </div>
           </button>
 
-          <nav className="flex items-center space-x-1 sm:space-x-6 text-sm font-semibold overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+          <nav className="flex items-center space-x-1 sm:space-x-5 text-sm font-bold overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             {[
               { id: 'home', label: '首頁' },
               { id: 'match', label: '智慧選拍' },
@@ -1076,15 +1069,15 @@ export default function PaiMianV3Page() {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id as any)}
-                className={`px-2.5 py-1.5 rounded-md transition whitespace-nowrap relative flex items-center space-x-1.5 ${
+                className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center space-x-1.5 ${
                   activeTab === item.id
-                    ? 'text-[#16382B] font-extrabold bg-[#16382B]/8'
-                    : 'text-slate-600 hover:text-[#16382B]'
+                    ? 'text-emerald-900 font-extrabold bg-emerald-100/80'
+                    : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-100'
                 }`}
               >
                 <span>{item.label}</span>
                 {item.id === 'compare' && compareIds.length > 0 && (
-                  <span className="px-1.5 py-0.2 text-[10px] font-mono bg-[#16382B] text-white rounded-full">
+                  <span className="px-1.5 py-0.2 text-[11px] font-mono bg-emerald-800 text-white rounded-full">
                     {compareIds.length}
                   </span>
                 )}
@@ -1098,23 +1091,21 @@ export default function PaiMianV3Page() {
       <main className="max-w-6xl mx-auto px-5 py-8 sm:py-12 flex-1 w-full">
         {/* ==================== 1. 首頁 ==================== */}
         {activeTab === 'home' && (
-          <div className="space-y-16">
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-10 shadow-sm relative overflow-hidden">
-              <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#16382B]/4 pointer-events-none" />
-
+          <div className="space-y-14">
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm">
               {/* 左欄 */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-[#16382B]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600" />
                   <span>台灣羽球裝備量化評分與智慧選拍</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#16382B] leading-[1.15]">
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
                   下一支球拍，<br />
                   從了解自己開始。
                 </h1>
 
-                <p className="text-slate-600 text-base leading-relaxed max-w-xl">
+                <p className="text-slate-700 text-base leading-relaxed max-w-xl">
                   整合台灣主流品牌實戰規格與量化評分。不懂中桿與平衡點也能透過 6 題快速測驗找到方向；進階球友可直接搜尋比較世代差異與配線配置。
                 </p>
 
@@ -1124,20 +1115,20 @@ export default function PaiMianV3Page() {
                       setQuizStep(1);
                       setActiveTab('match');
                     }}
-                    className="px-7 py-4 bg-[#16382B] text-white font-bold rounded-xl hover:bg-[#1e4a39] transition shadow-md flex items-center justify-center space-x-2 text-sm sm:text-base"
+                    className="px-7 py-4 bg-emerald-800 text-white font-bold rounded-xl hover:bg-emerald-700 transition shadow-sm flex items-center justify-center space-x-2 text-sm sm:text-base"
                   >
-                    <IconSparkles className="w-4 h-4 text-[#D4AF37]" />
+                    <IconSparkles className="w-4 h-4 text-amber-300" />
                     <span>1 分鐘測出命定球拍（6 題）</span>
                     <IconArrowRight className="w-4 h-4" />
                   </button>
                 </div>
 
                 <div className="pt-2 max-w-lg">
-                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <div className="text-xs font-bold text-slate-600 mb-1.5">
                     已鎖定目標型號？直接搜尋規格與台灣參考空拍價
                   </div>
                   <div className="relative flex items-center">
-                    <IconSearch className="w-4 h-4 text-slate-400 absolute left-3.5" />
+                    <IconSearch className="w-4 h-4 text-slate-500 absolute left-3.5" />
                     <input
                       type="text"
                       placeholder="輸入型號、品牌或打法（如：77 Pro、神速 100X、雷霆 80）..."
@@ -1149,14 +1140,14 @@ export default function PaiMianV3Page() {
                           setActiveTab('database');
                         }
                       }}
-                      className="w-full pl-10 pr-24 py-3 bg-[#F6F7F5] border border-slate-300 rounded-xl text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-[#16382B] outline-none transition"
+                      className="w-full pl-10 pr-24 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-emerald-700 outline-none transition"
                     />
                     <button
                       onClick={() => {
                         setDbSubTab('rackets');
                         setActiveTab('database');
                       }}
-                      className="absolute right-1.5 px-3.5 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-lg hover:bg-slate-700 transition"
+                      className="absolute right-1.5 px-3.5 py-1.5 bg-emerald-800 text-white text-xs font-bold rounded-lg hover:bg-emerald-700 transition"
                     >
                       查詢規格
                     </button>
@@ -1164,35 +1155,35 @@ export default function PaiMianV3Page() {
                 </div>
               </div>
 
-              {/* 右欄：推薦結果預覽卡 */}
+              {/* 右欄：亮色高對比推薦結果預覽卡（徹底消除黑底看不清） */}
               <div className="lg:col-span-5">
-                <div className="bg-gradient-to-b from-[#16382B] to-[#0F261D] text-white rounded-2xl p-6 shadow-xl border border-emerald-900/60 space-y-5 relative">
-                  <div className="flex justify-between items-center border-b border-white/10 pb-3">
-                    <span className="text-[11px] font-mono tracking-widest text-emerald-300 uppercase">
+                <div className="bg-emerald-50/70 text-slate-900 rounded-2xl p-6 shadow-sm border-2 border-emerald-200 space-y-5">
+                  <div className="flex justify-between items-center border-b border-emerald-200/80 pb-3">
+                    <span className="text-[11px] font-mono font-bold tracking-widest text-emerald-800 uppercase">
                       MATCH PREVIEW
                     </span>
-                    <span className="px-2.5 py-0.5 bg-[#D4AF37] text-slate-950 text-xs font-extrabold rounded-full">
+                    <span className="px-2.5 py-0.5 bg-emerald-800 text-white text-xs font-extrabold rounded-full">
                       推薦結果預覽 · 契合度 94%
                     </span>
                   </div>
 
                   <div className="flex items-center space-x-4">
-                    <div className="w-24 h-28 bg-white/95 rounded-xl p-2 flex items-center justify-center shrink-0">
+                    <div className="w-24 h-28 bg-white rounded-xl p-2 border border-emerald-100 flex items-center justify-center shrink-0">
                       <RacketBlueprint accentColor="#E11D48" brand="Yonex" />
                     </div>
                     <div className="space-y-1">
-                      <span className="text-[11px] font-bold text-[#D4AF37]">首選全能進攻拍</span>
-                      <h3 className="text-xl font-extrabold tracking-tight leading-snug">
+                      <span className="text-xs font-extrabold text-emerald-800">首選全能進攻拍</span>
+                      <h3 className="text-xl font-extrabold tracking-tight text-slate-900 leading-snug">
                         Yonex Astrox 77 Pro
                       </h3>
-                      <div className="flex items-center space-x-2 text-xs text-slate-300">
-                        <span className="px-2 py-0.5 bg-white/10 rounded font-mono">4U / G5</span>
+                      <div className="flex items-center space-x-2 text-xs text-slate-700 font-semibold">
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded font-mono">4U / G5</span>
                         <span>2022 二代 Pro</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 bg-black/25 p-3.5 rounded-xl border border-white/10 text-xs">
+                  <div className="grid grid-cols-2 gap-3 bg-white p-3.5 rounded-xl border border-emerald-200/80 text-xs">
                     {[
                       { name: '進攻下壓', score: 8 },
                       { name: '揮拍速度', score: 7 },
@@ -1200,25 +1191,25 @@ export default function PaiMianV3Page() {
                       { name: '中桿硬度', score: 6 },
                     ].map((stat) => (
                       <div key={stat.name} className="space-y-1">
-                        <div className="flex justify-between text-[11px]">
-                          <span className="text-slate-300">{stat.name}</span>
-                          <span className="font-mono font-bold text-[#D4AF37]">{stat.score}/10</span>
+                        <div className="flex justify-between text-xs">
+                          <span className="font-bold text-slate-700">{stat.name}</span>
+                          <span className="font-mono font-extrabold text-emerald-800">{stat.score}/10</span>
                         </div>
-                        <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
-                          <div style={{ width: `${stat.score * 10}%` }} className="h-full bg-[#D4AF37]" />
+                        <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div style={{ width: `${stat.score * 10}%` }} className="h-full bg-emerald-700" />
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="flex justify-between items-center bg-white/10 px-3.5 py-2.5 rounded-xl text-xs">
+                  <div className="flex justify-between items-center bg-white px-3.5 py-2.5 rounded-xl border border-emerald-200/80 text-xs">
                     <div>
-                      <span className="text-slate-300 block text-[10px]">建議搭線與磅數</span>
-                      <span className="font-bold text-white">Yonex BG-80 / 25 lbs</span>
+                      <span className="text-slate-500 block text-[11px] font-medium">建議搭線與磅數</span>
+                      <span className="font-extrabold text-slate-900">Yonex BG-80 / 25 lbs</span>
                     </div>
                     <button
                       onClick={() => openRacketDetail(RACKETS_DB[0])}
-                      className="text-xs font-bold text-[#D4AF37] hover:underline flex items-center space-x-1"
+                      className="text-xs font-extrabold text-emerald-800 hover:underline flex items-center space-x-1"
                     >
                       <span>看此拍詳情</span>
                       <IconArrowRight className="w-3.5 h-3.5" />
@@ -1232,11 +1223,11 @@ export default function PaiMianV3Page() {
             <section className="space-y-5">
               <div className="flex flex-wrap justify-between items-end gap-2">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#16382B] uppercase tracking-widest">
+                  <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase tracking-widest">
                     FEATURED LINEUP
                   </span>
-                  <h2 className="text-2xl font-extrabold text-[#16382B]">四大定位代表球拍一覽</h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <h2 className="text-2xl font-extrabold text-slate-900">四大定位代表球拍一覽</h2>
+                  <p className="text-xs text-slate-600 mt-0.5">
                     涵蓋新手入門、速度平抽、攻守均衡與重殺進攻，點擊卡片查看完整分層規格
                   </p>
                 </div>
@@ -1245,7 +1236,7 @@ export default function PaiMianV3Page() {
                     setDbSubTab('rackets');
                     setActiveTab('database');
                   }}
-                  className="text-sm font-bold text-[#16382B] hover:underline flex items-center space-x-1"
+                  className="text-sm font-extrabold text-emerald-800 hover:underline flex items-center space-x-1"
                 >
                   <span>進入完整裝備資料庫 ({RACKETS_DB.length} 支)</span>
                   <IconArrowRight className="w-4 h-4" />
@@ -1258,32 +1249,32 @@ export default function PaiMianV3Page() {
                   return (
                     <div
                       key={racket.id}
-                      className="bg-white rounded-xl border border-slate-200 hover:border-[#16382B] transition shadow-xs flex flex-col justify-between overflow-hidden"
+                      className="bg-white rounded-xl border border-slate-200 hover:border-emerald-700 transition shadow-xs flex flex-col justify-between overflow-hidden"
                     >
                       <div onClick={() => openRacketDetail(racket)} className="cursor-pointer">
-                        <div className="bg-slate-50/90 p-4 border-b border-slate-100 relative">
+                        <div className="bg-slate-50 p-4 border-b border-slate-100 relative">
                           <div className="flex justify-between items-center mb-2">
-                            <span className="text-[10px] font-bold px-2 py-0.5 bg-[#16382B] text-white rounded">
+                            <span className="text-[11px] font-bold px-2 py-0.5 bg-emerald-800 text-white rounded">
                               {racket.styleTag}
                             </span>
-                            <span className="text-[10px] font-semibold text-slate-500">{racket.generation}</span>
+                            <span className="text-[11px] font-semibold text-slate-600">{racket.generation}</span>
                           </div>
                           <RacketBlueprint accentColor={racket.accentColor} brand={racket.brand} />
                         </div>
 
                         <div className="p-4 space-y-3">
                           <div>
-                            <div className="text-[11px] text-slate-400 font-semibold">{racket.levelTag}</div>
-                            <h3 className="font-extrabold text-base text-[#16382B] line-clamp-1">{racket.name}</h3>
+                            <div className="text-xs text-slate-600 font-semibold">{racket.levelTag}</div>
+                            <h3 className="font-extrabold text-base text-slate-900 line-clamp-1">{racket.name}</h3>
                           </div>
 
-                          <div className="space-y-2 pt-1">
+                          <div className="space-y-2.5 pt-1">
                             <SegmentedMeter
                               label="中桿硬度"
                               value={racket.stiffnessScore}
                               lowText="偏軟"
                               highText="特硬"
-                              accentClass="bg-[#16382B]"
+                              accentClass="bg-emerald-700"
                             />
                             <SegmentedMeter
                               label="頭重感"
@@ -1298,13 +1289,13 @@ export default function PaiMianV3Page() {
 
                       <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5">
                         <div className="flex justify-between items-baseline">
-                          <span className="text-[10px] text-slate-400">參考空拍價</span>
+                          <span className="text-xs text-slate-600">參考空拍價</span>
                           <span className="text-xs font-extrabold text-slate-900">{racket.priceRange}</span>
                         </div>
                         <div className="flex gap-2">
                           <button
                             onClick={() => openRacketDetail(racket)}
-                            className="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg transition"
+                            className="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold rounded-lg transition"
                           >
                             規格詳情
                           </button>
@@ -1312,8 +1303,8 @@ export default function PaiMianV3Page() {
                             onClick={() => toggleCompare(racket.id)}
                             className={`px-3 py-2 text-xs font-bold rounded-lg border transition ${
                               isCompared
-                                ? 'bg-[#16382B] text-white border-[#16382B]'
-                                : 'bg-white text-slate-700 border-slate-300 hover:border-[#16382B]'
+                                ? 'bg-emerald-800 text-white border-emerald-800'
+                                : 'bg-white text-slate-800 border-slate-300 hover:border-emerald-700'
                             }`}
                           >
                             {isCompared ? '已加入' : '+ 比較'}
@@ -1334,8 +1325,8 @@ export default function PaiMianV3Page() {
             {quizStep <= 7 ? (
               <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center text-xs font-bold text-slate-500">
-                    <span className="text-[#16382B] font-mono tracking-widest uppercase">1-MINUTE SMART MATCH</span>
+                  <div className="flex justify-between items-center text-xs font-bold text-slate-600">
+                    <span className="text-emerald-800 font-mono tracking-widest uppercase">1-MINUTE SMART MATCH</span>
                     <span>
                       {quizStep <= 6 ? `核心問卷：第 ${quizStep} 題 / 共 6 題` : '進階選填（可略過直接看結果）'}
                     </span>
@@ -1343,7 +1334,7 @@ export default function PaiMianV3Page() {
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div
                       style={{ width: `${Math.min(100, (quizStep / 7) * 100)}%` }}
-                      className="h-full bg-[#16382B] transition-all duration-300"
+                      className="h-full bg-emerald-700 transition-all duration-300"
                     />
                   </div>
                 </div>
@@ -1351,8 +1342,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 1 && (
                   <div className="space-y-5">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">Q1. 你目前的羽球程度？</h2>
-                      <p className="text-sm text-slate-500 mt-1">系統將依此設定「上手門檻（1–5 級）」上限，避開難以駕馭的硬桿拍。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">Q1. 你目前的羽球程度？</h2>
+                      <p className="text-sm text-slate-600 mt-1">系統將依此設定「上手門檻（1–5 級）」上限，避開難以駕馭的硬桿拍。</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -1364,13 +1355,13 @@ export default function PaiMianV3Page() {
                         <button
                           key={opt.val}
                           onClick={() => handleSelectOption('level', opt.val, 2)}
-                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-[#16382B] text-left transition flex justify-between items-center group"
+                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-700 hover:bg-emerald-50/30 text-left transition flex justify-between items-center group"
                         >
                           <div>
-                            <div className="font-bold text-[#16382B]">{opt.title}</div>
-                            <div className="text-xs text-slate-500 mt-0.5">{opt.desc}</div>
+                            <div className="font-bold text-slate-900">{opt.title}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{opt.desc}</div>
                           </div>
-                          <IconArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#16382B]" />
+                          <IconArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-800" />
                         </button>
                       ))}
                     </div>
@@ -1380,8 +1371,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 2 && (
                   <div className="space-y-5">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">Q2. 最常打哪一種賽制情境？</h2>
-                      <p className="text-sm text-slate-500 mt-1">雙打注重連續揮速與平抽，單打注重拍頭慣性與拉吊控制。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">Q2. 最常打哪一種賽制情境？</h2>
+                      <p className="text-sm text-slate-600 mt-1">雙打注重連續揮速與平抽，單打注重拍頭慣性與拉吊控制。</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -1393,13 +1384,13 @@ export default function PaiMianV3Page() {
                         <button
                           key={opt.val}
                           onClick={() => handleSelectOption('scenario', opt.val, 3)}
-                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-[#16382B] text-left transition flex justify-between items-center group"
+                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-700 hover:bg-emerald-50/30 text-left transition flex justify-between items-center group"
                         >
                           <div>
-                            <div className="font-bold text-[#16382B]">{opt.title}</div>
-                            <div className="text-xs text-slate-500 mt-0.5">{opt.desc}</div>
+                            <div className="font-bold text-slate-900">{opt.title}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{opt.desc}</div>
                           </div>
-                          <IconArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#16382B]" />
+                          <IconArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-800" />
                         </button>
                       ))}
                     </div>
@@ -1409,8 +1400,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 3 && (
                   <div className="space-y-5">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">Q3. 你偏好的打法節奏？</h2>
-                      <p className="text-sm text-slate-500 mt-1">如果不確定，選擇「不確定」將為你優先挑選均衡容錯高的款式。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">Q3. 你偏好的打法節奏？</h2>
+                      <p className="text-sm text-slate-600 mt-1">如果不確定，選擇「不確定」將為你優先挑選均衡容錯高的款式。</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -1423,13 +1414,13 @@ export default function PaiMianV3Page() {
                         <button
                           key={opt.val}
                           onClick={() => handleSelectOption('playStyle', opt.val, 4)}
-                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-[#16382B] text-left transition flex justify-between items-center group"
+                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-700 hover:bg-emerald-50/30 text-left transition flex justify-between items-center group"
                         >
                           <div>
-                            <div className="font-bold text-[#16382B]">{opt.title}</div>
-                            <div className="text-xs text-slate-500 mt-0.5">{opt.desc}</div>
+                            <div className="font-bold text-slate-900">{opt.title}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{opt.desc}</div>
                           </div>
-                          <IconArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#16382B]" />
+                          <IconArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-800" />
                         </button>
                       ))}
                     </div>
@@ -1439,8 +1430,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 4 && (
                   <div className="space-y-5">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">Q4. 換拍最希望獲得什麼提升？</h2>
-                      <p className="text-sm text-slate-500 mt-1">此項將決定「硬度、頭重感與框型」的優先權重。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">Q4. 換拍最希望獲得什麼提升？</h2>
+                      <p className="text-sm text-slate-600 mt-1">此項將決定「硬度、頭重感與框型」的優先權重。</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -1453,13 +1444,13 @@ export default function PaiMianV3Page() {
                         <button
                           key={opt.val}
                           onClick={() => handleSelectOption('goal', opt.val, 5)}
-                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-[#16382B] text-left transition flex justify-between items-center group"
+                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-700 hover:bg-emerald-50/30 text-left transition flex justify-between items-center group"
                         >
                           <div>
-                            <div className="font-bold text-[#16382B]">{opt.title}</div>
-                            <div className="text-xs text-slate-500 mt-0.5">{opt.desc}</div>
+                            <div className="font-bold text-slate-900">{opt.title}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{opt.desc}</div>
                           </div>
-                          <IconArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#16382B]" />
+                          <IconArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-800" />
                         </button>
                       ))}
                     </div>
@@ -1469,8 +1460,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 5 && (
                   <div className="space-y-5">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">Q5. 目前打球最常遇到的困擾？</h2>
-                      <p className="text-sm text-slate-500 mt-1">系統將根據痛點自動過濾不適合的配重與中桿。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">Q5. 目前打球最常遇到的困擾？</h2>
+                      <p className="text-sm text-slate-600 mt-1">系統將根據痛點自動過濾不適合的配重與中桿。</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -1483,13 +1474,13 @@ export default function PaiMianV3Page() {
                         <button
                           key={opt.val}
                           onClick={() => handleSelectOption('painPoint', opt.val, 6)}
-                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-[#16382B] text-left transition flex justify-between items-center group"
+                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-700 hover:bg-emerald-50/30 text-left transition flex justify-between items-center group"
                         >
                           <div>
-                            <div className="font-bold text-[#16382B]">{opt.title}</div>
-                            <div className="text-xs text-slate-500 mt-0.5">{opt.desc}</div>
+                            <div className="font-bold text-slate-900">{opt.title}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{opt.desc}</div>
                           </div>
-                          <IconArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#16382B]" />
+                          <IconArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-800" />
                         </button>
                       ))}
                     </div>
@@ -1499,8 +1490,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 6 && (
                   <div className="space-y-5">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">Q6. 台灣參考空拍預算範圍（不含穿線）？</h2>
-                      <p className="text-sm text-slate-500 mt-1">以台灣實體店常見空拍實售價區間作為篩選基準。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">Q6. 台灣參考空拍預算範圍（不含穿線）？</h2>
+                      <p className="text-sm text-slate-600 mt-1">以台灣實體店常見空拍實售價區間作為篩選基準。</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -1512,13 +1503,13 @@ export default function PaiMianV3Page() {
                         <button
                           key={opt.val}
                           onClick={() => handleSelectOption('budget', opt.val, 7)}
-                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-[#16382B] text-left transition flex justify-between items-center group"
+                          className="w-full p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-700 hover:bg-emerald-50/30 text-left transition flex justify-between items-center group"
                         >
                           <div>
-                            <div className="font-bold text-[#16382B]">{opt.title}</div>
-                            <div className="text-xs text-slate-500 mt-0.5">{opt.desc}</div>
+                            <div className="font-bold text-slate-900">{opt.title}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{opt.desc}</div>
                           </div>
-                          <IconArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#16382B]" />
+                          <IconArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-800" />
                         </button>
                       ))}
                     </div>
@@ -1528,8 +1519,8 @@ export default function PaiMianV3Page() {
                 {quizStep === 7 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-2xl font-extrabold text-[#16382B]">進階選填（可略過直接看結果）</h2>
-                      <p className="text-sm text-slate-500 mt-1">若有偏好品牌可做同分排序加分，預設則進行跨品牌客觀比較。</p>
+                      <h2 className="text-2xl font-extrabold text-slate-900">進階選填（可略過直接看結果）</h2>
+                      <p className="text-sm text-slate-600 mt-1">若有偏好品牌可做同分排序加分，預設則進行跨品牌客觀比較。</p>
                     </div>
 
                     <div className="space-y-4">
@@ -1542,8 +1533,8 @@ export default function PaiMianV3Page() {
                               onClick={() => setAnswers({ ...answers, brandPref: b })}
                               className={`px-3.5 py-2 text-xs font-bold rounded-lg border transition ${
                                 answers.brandPref === b
-                                  ? 'bg-[#16382B] text-white border-[#16382B]'
-                                  : 'bg-white text-slate-700 border-slate-300'
+                                  ? 'bg-emerald-800 text-white border-emerald-800'
+                                  : 'bg-white text-slate-800 border-slate-300'
                               }`}
                             >
                               {b === 'ALL' ? '跨品牌客觀比較' : b}
@@ -1559,14 +1550,14 @@ export default function PaiMianV3Page() {
                           placeholder="例如：Victor TK-9500，希望下一支揮速再快一點..."
                           value={answers.currentRacket}
                           onChange={(e) => setAnswers({ ...answers, currentRacket: e.target.value })}
-                          className="w-full p-3 border border-slate-300 rounded-xl text-sm"
+                          className="w-full p-3 border border-slate-300 rounded-xl text-sm text-slate-900"
                         />
                       </div>
                     </div>
 
                     <button
                       onClick={() => handleSelectOption('brandPref', answers.brandPref, 8)}
-                      className="w-full py-4 bg-[#16382B] text-white font-bold rounded-xl hover:bg-[#1e4a39] transition shadow-md"
+                      className="w-full py-4 bg-emerald-800 text-white font-bold rounded-xl hover:bg-emerald-700 transition shadow-sm"
                     >
                       完成並查看 3 支推薦方向 →
                     </button>
@@ -1575,13 +1566,13 @@ export default function PaiMianV3Page() {
 
                 {quizStep > 1 && (
                   <div className="pt-4 border-t border-slate-100 flex justify-between items-center text-xs">
-                    <button onClick={() => setQuizStep(quizStep - 1)} className="font-bold text-slate-500 hover:text-[#16382B]">
+                    <button onClick={() => setQuizStep(quizStep - 1)} className="font-bold text-slate-600 hover:text-emerald-800">
                       ← 返回上一題
                     </button>
                     {quizStep === 7 && (
                       <button
                         onClick={() => handleSelectOption('brandPref', 'ALL', 8)}
-                        className="font-bold text-[#16382B] hover:underline"
+                        className="font-bold text-emerald-800 hover:underline"
                       >
                         略過選填，直接看推薦 →
                       </button>
@@ -1593,29 +1584,29 @@ export default function PaiMianV3Page() {
               (() => {
                 const matched = getMatchedResults();
                 const candidates = [
-                  { tag: '首選推薦方向', badge: 'bg-[#16382B] text-white', item: matched.primary },
+                  { tag: '首選推薦方向', badge: 'bg-emerald-800 text-white', item: matched.primary },
                   { tag: '偏向進攻的選擇', badge: 'bg-amber-700 text-white', item: matched.attackAlt },
-                  { tag: '偏向靈活的選擇', badge: 'bg-slate-700 text-white', item: matched.agileAlt },
+                  { tag: '偏向靈活的選擇', badge: 'bg-sky-800 text-white', item: matched.agileAlt },
                 ];
 
                 return (
                   <div className="space-y-8">
                     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
                       <div className="flex flex-wrap justify-between items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-[#16382B] uppercase tracking-widest">
+                        <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-widest">
                           RECOMMENDATION RESULT
                         </span>
-                        <button onClick={() => setQuizStep(1)} className="text-xs font-bold text-slate-500 hover:text-[#16382B] underline">
+                        <button onClick={() => setQuizStep(1)} className="text-xs font-bold text-slate-600 hover:text-emerald-800 underline">
                           重新作答問卷
                         </button>
                       </div>
 
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#16382B]">
+                          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                             為你篩選出 3 個最適合探索的方向
                           </h2>
-                          <p className="text-xs text-slate-500 mt-1">
+                          <p className="text-xs text-slate-600 mt-1">
                             依預算篩選並結合量化硬度/頭重評分排序，可直接一鍵送入比較表並排對照。
                           </p>
                         </div>
@@ -1625,15 +1616,15 @@ export default function PaiMianV3Page() {
                             setCompareIds([matched.primary.id, matched.attackAlt.id, matched.agileAlt.id]);
                             setActiveTab('compare');
                           }}
-                          className="px-5 py-3 bg-[#16382B] text-white text-xs font-bold rounded-xl hover:bg-[#1e4a39] transition shadow-sm flex items-center space-x-2 shrink-0"
+                          className="px-5 py-3 bg-emerald-800 text-white text-xs font-bold rounded-xl hover:bg-emerald-700 transition shadow-sm flex items-center space-x-2 shrink-0"
                         >
-                          <IconScale className="w-4 h-4 text-[#D4AF37]" />
+                          <IconScale className="w-4 h-4 text-amber-300" />
                           <span>一鍵全部加入比較並前往對照</span>
                         </button>
                       </div>
 
                       {matched.budgetRelaxed && (
-                        <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-950">
+                        <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-950 font-medium">
                           提示：在嚴格預算內的款式較少，系統已一併納入相近價位帶的高性價比型號供參考。
                         </div>
                       )}
@@ -1644,7 +1635,7 @@ export default function PaiMianV3Page() {
                         <div
                           key={idx}
                           className={`bg-white rounded-2xl border-2 p-5 shadow-sm flex flex-col justify-between space-y-4 ${
-                            idx === 0 ? 'border-[#16382B]' : 'border-slate-200'
+                            idx === 0 ? 'border-emerald-700' : 'border-slate-200'
                           }`}
                         >
                           <div className="space-y-4">
@@ -1652,7 +1643,7 @@ export default function PaiMianV3Page() {
                               <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${c.badge}`}>
                                 {c.tag}
                               </span>
-                              <span className="text-[11px] font-semibold text-slate-400">{c.item.generation}</span>
+                              <span className="text-xs font-semibold text-slate-600">{c.item.generation}</span>
                             </div>
 
                             <div className="bg-slate-50 rounded-xl p-3">
@@ -1660,8 +1651,8 @@ export default function PaiMianV3Page() {
                             </div>
 
                             <div>
-                              <h3 className="text-lg font-extrabold text-[#16382B]">{c.item.name}</h3>
-                              <p className="text-xs font-bold text-slate-600 mt-0.5">參考空拍價：{c.item.priceRange}</p>
+                              <h3 className="text-lg font-extrabold text-slate-900">{c.item.name}</h3>
+                              <p className="text-xs font-bold text-slate-700 mt-0.5">參考空拍價：{c.item.priceRange}</p>
                             </div>
 
                             <div className="space-y-2 pt-1">
@@ -1669,9 +1660,9 @@ export default function PaiMianV3Page() {
                               <SegmentedMeter label="頭重感" value={c.item.headHeavyScore} lowText="頭輕" highText="極頭重" accentClass="bg-amber-600" />
                             </div>
 
-                            <div className="bg-[#F6F7F5] p-3 rounded-xl border border-slate-200 text-xs space-y-1">
-                              <div className="font-bold text-[#16382B]">建議搭線配置：</div>
-                              <div className="text-slate-700 font-semibold">
+                            <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                              <div className="font-bold text-emerald-900">建議搭線配置：</div>
+                              <div className="text-slate-800 font-semibold">
                                 {c.item.stringPairings[0]?.stringName} ({c.item.stringPairings[0]?.tension})
                               </div>
                             </div>
@@ -1680,7 +1671,7 @@ export default function PaiMianV3Page() {
                           <div className="flex gap-2 pt-2">
                             <button
                               onClick={() => openRacketDetail(c.item)}
-                              className="flex-1 py-2.5 bg-[#16382B] text-white text-xs font-bold rounded-xl hover:bg-[#1e4a39]"
+                              className="flex-1 py-2.5 bg-emerald-800 text-white text-xs font-bold rounded-xl hover:bg-emerald-700"
                             >
                               查看單品詳情
                             </button>
@@ -1688,8 +1679,8 @@ export default function PaiMianV3Page() {
                               onClick={() => toggleCompare(c.item.id)}
                               className={`px-3 py-2.5 text-xs font-bold rounded-xl border ${
                                 compareIds.includes(c.item.id)
-                                  ? 'bg-amber-100 border-amber-400 text-amber-900'
-                                  : 'border-slate-300 text-slate-700 hover:bg-slate-50'
+                                  ? 'bg-amber-100 border-amber-400 text-amber-950'
+                                  : 'border-slate-300 text-slate-800 hover:bg-slate-50'
                               }`}
                             >
                               {compareIds.includes(c.item.id) ? '已加入' : '+ 比較'}
@@ -1700,12 +1691,12 @@ export default function PaiMianV3Page() {
                     </div>
 
                     <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2 shadow-sm">
-                      <div className="flex items-center space-x-2 text-sm font-extrabold text-[#16382B]">
-                        <IconSparkles className="w-4 h-4 text-[#D4AF37]" />
+                      <div className="flex items-center space-x-2 text-sm font-extrabold text-slate-900">
+                        <IconSparkles className="w-4 h-4 text-emerald-700" />
                         <span>AI 穿線師與教練選拍解析</span>
                       </div>
                       {aiLoading ? (
-                        <p className="text-xs text-slate-500 animate-pulse">正在生成針對你打法與困擾的取捨建議...</p>
+                        <p className="text-xs text-slate-600 animate-pulse">正在生成針對你打法與困擾的取捨建議...</p>
                       ) : (
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
                           {aiReviewText ||
@@ -1725,20 +1716,20 @@ export default function PaiMianV3Page() {
           <div className="space-y-6">
             <div className="flex flex-wrap justify-between items-end gap-4">
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#16382B] uppercase tracking-widest">
+                <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase tracking-widest">
                   EQUIPMENT DATABASE
                 </span>
-                <h2 className="text-3xl font-extrabold text-[#16382B]">裝備規格資料庫</h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <h2 className="text-3xl font-extrabold text-slate-900">裝備規格資料庫</h2>
+                <p className="text-xs text-slate-600 mt-1">
                   頁內即時切換羽球拍與七大品牌羽球線；所有拍款皆採用平台統一量化評分（1–10 級）。
                 </p>
               </div>
 
-              <div className="flex bg-white p-1 rounded-xl border border-slate-200 shadow-xs">
+              <div className="flex bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
                 <button
                   onClick={() => setDbSubTab('rackets')}
                   className={`px-5 py-2 text-xs font-extrabold rounded-lg transition ${
-                    dbSubTab === 'rackets' ? 'bg-[#16382B] text-white' : 'text-slate-600 hover:text-[#16382B]'
+                    dbSubTab === 'rackets' ? 'bg-emerald-800 text-white' : 'text-slate-700 hover:text-emerald-800'
                   }`}
                 >
                   羽球拍資料庫 ({RACKETS_DB.length})
@@ -1746,7 +1737,7 @@ export default function PaiMianV3Page() {
                 <button
                   onClick={() => setDbSubTab('strings')}
                   className={`px-5 py-2 text-xs font-extrabold rounded-lg transition ${
-                    dbSubTab === 'strings' ? 'bg-[#16382B] text-white' : 'text-slate-600 hover:text-[#16382B]'
+                    dbSubTab === 'strings' ? 'bg-emerald-800 text-white' : 'text-slate-700 hover:text-emerald-800'
                   }`}
                 >
                   羽球線色彩圖鑑 ({STRINGS_DB.length})
@@ -1756,15 +1747,15 @@ export default function PaiMianV3Page() {
 
             {dbSubTab === 'rackets' ? (
               <>
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-xs">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-2xs">
                   <div className="flex flex-wrap gap-2 items-center">
-                    <span className="text-xs font-bold text-slate-400 mr-1">品牌：</span>
+                    <span className="text-xs font-bold text-slate-700 mr-1">品牌：</span>
                     {['ALL', 'Yonex', 'VICTOR', 'Li-Ning', 'Fleet', 'JNICE'].map((b) => (
                       <button
                         key={b}
                         onClick={() => setSelectedBrand(b)}
                         className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
-                          selectedBrand === b ? 'bg-[#16382B] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          selectedBrand === b ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                         }`}
                       >
                         {b === 'ALL' ? '全部品牌' : b}
@@ -1773,7 +1764,7 @@ export default function PaiMianV3Page() {
                   </div>
 
                   <div className="flex flex-wrap gap-2 items-center pt-3 border-t border-slate-100">
-                    <span className="text-xs font-bold text-slate-400 mr-1">級別：</span>
+                    <span className="text-xs font-bold text-slate-700 mr-1">級別：</span>
                     {[
                       { id: 'ALL', label: '全部級別' },
                       { id: 'ENTRY', label: '平價入門' },
@@ -1784,14 +1775,14 @@ export default function PaiMianV3Page() {
                         key={lvl.id}
                         onClick={() => setSelectedLevel(lvl.id)}
                         className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
-                          selectedLevel === lvl.id ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          selectedLevel === lvl.id ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                         }`}
                       >
                         {lvl.label}
                       </button>
                     ))}
 
-                    <span className="text-xs font-bold text-slate-400 ml-2 mr-1">定位：</span>
+                    <span className="text-xs font-bold text-slate-700 ml-2 mr-1">定位：</span>
                     {[
                       { id: 'ALL', label: '全部' },
                       { id: 'Attack', label: '進攻' },
@@ -1803,7 +1794,7 @@ export default function PaiMianV3Page() {
                         key={st.id}
                         onClick={() => setSelectedStyle(st.id)}
                         className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition ${
-                          selectedStyle === st.id ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          selectedStyle === st.id ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                         }`}
                       >
                         {st.label}
@@ -1811,13 +1802,13 @@ export default function PaiMianV3Page() {
                     ))}
 
                     <div className="relative ml-auto w-full sm:w-56">
-                      <IconSearch className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <IconSearch className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         placeholder="搜尋型號或系列..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg text-xs"
+                        className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg text-xs text-slate-900"
                       />
                     </div>
                   </div>
@@ -1829,15 +1820,15 @@ export default function PaiMianV3Page() {
                     return (
                       <div
                         key={racket.id}
-                        className="bg-white rounded-2xl border border-slate-200 hover:border-[#16382B] transition shadow-xs flex flex-col justify-between overflow-hidden"
+                        className="bg-white rounded-2xl border border-slate-200 hover:border-emerald-700 transition shadow-2xs flex flex-col justify-between overflow-hidden"
                       >
                         <div onClick={() => openRacketDetail(racket)} className="cursor-pointer">
-                          <div className="bg-slate-50/90 p-5 border-b border-slate-100">
+                          <div className="bg-slate-50 p-5 border-b border-slate-100">
                             <div className="flex justify-between items-center mb-2">
-                              <span className="text-[11px] font-bold px-2 py-0.5 bg-[#16382B] text-white rounded">
+                              <span className="text-[11px] font-bold px-2 py-0.5 bg-emerald-800 text-white rounded">
                                 {racket.styleTag}
                               </span>
-                              <span className="text-[11px] font-semibold text-slate-500">{racket.generation}</span>
+                              <span className="text-xs font-semibold text-slate-600">{racket.generation}</span>
                             </div>
                             <RacketBlueprint accentColor={racket.accentColor} brand={racket.brand} />
                           </div>
@@ -1845,14 +1836,14 @@ export default function PaiMianV3Page() {
                           <div className="p-5 space-y-4">
                             <div className="flex justify-between items-start gap-2">
                               <div>
-                                <div className="text-[11px] font-semibold text-slate-400">
+                                <div className="text-xs font-semibold text-slate-600">
                                   {racket.series} · {racket.levelTag}
                                 </div>
-                                <h3 className="text-lg font-extrabold text-[#16382B]">{racket.name}</h3>
+                                <h3 className="text-lg font-extrabold text-slate-900">{racket.name}</h3>
                               </div>
                               <div className="flex gap-1 shrink-0">
                                 {racket.availableWeights.map((w) => (
-                                  <span key={w.weight} className="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[11px] font-bold text-slate-700">
+                                  <span key={w.weight} className="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold text-slate-800">
                                     {w.weight}
                                   </span>
                                 ))}
@@ -1879,13 +1870,13 @@ export default function PaiMianV3Page() {
 
                         <div className="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
                           <div className="flex justify-between items-baseline">
-                            <span className="text-xs text-slate-400">台灣參考空拍價</span>
+                            <span className="text-xs text-slate-600">台灣參考空拍價</span>
                             <span className="text-sm font-extrabold text-slate-900">{racket.priceRange}</span>
                           </div>
                           <div className="flex gap-2">
                             <button
                               onClick={() => openRacketDetail(racket)}
-                              className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition"
+                              className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold rounded-xl transition"
                             >
                               查看完整規格與替代拍
                             </button>
@@ -1893,8 +1884,8 @@ export default function PaiMianV3Page() {
                               onClick={() => toggleCompare(racket.id)}
                               className={`px-3.5 py-2.5 text-xs font-bold rounded-xl border transition flex items-center space-x-1 ${
                                 isCompared
-                                  ? 'bg-[#16382B] text-white border-[#16382B]'
-                                  : 'bg-white text-slate-700 border-slate-300 hover:border-[#16382B]'
+                                  ? 'bg-emerald-800 text-white border-emerald-800'
+                                  : 'bg-white text-slate-800 border-slate-300 hover:border-emerald-700'
                               }`}
                             >
                               {isCompared ? <IconCheck className="w-3.5 h-3.5" /> : null}
@@ -1909,15 +1900,15 @@ export default function PaiMianV3Page() {
               </>
             ) : (
               <div className="space-y-6">
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-2xs">
                   <div className="flex flex-wrap gap-2 items-center">
-                    <span className="text-xs font-bold text-slate-400 mr-1">品牌：</span>
+                    <span className="text-xs font-bold text-slate-700 mr-1">品牌：</span>
                     {['ALL', 'Yonex', 'VICTOR', 'Kizuna', 'Gosen', 'Li-Ning', 'Mizuno', 'Kawasaki'].map((b) => (
                       <button
                         key={b}
                         onClick={() => setStringBrandFilter(b)}
                         className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
-                          stringBrandFilter === b ? 'bg-[#16382B] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          stringBrandFilter === b ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                         }`}
                       >
                         {b === 'ALL' ? '全部品牌' : b}
@@ -1925,13 +1916,13 @@ export default function PaiMianV3Page() {
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-2 items-center pt-2 border-t border-slate-100">
-                    <span className="text-xs font-bold text-slate-400 mr-1">特性：</span>
+                    <span className="text-xs font-bold text-slate-700 mr-1">特性：</span>
                     {['ALL', '高彈極速', '硬彈進攻', '控球持球', '耐打長青'].map((cat) => (
                       <button
                         key={cat}
                         onClick={() => setStringCategoryFilter(cat)}
                         className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
-                          stringCategoryFilter === cat ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          stringCategoryFilter === cat ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                         }`}
                       >
                         {cat === 'ALL' ? '全部特性' : cat}
@@ -1942,36 +1933,36 @@ export default function PaiMianV3Page() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {filteredStrings.map((s) => (
-                    <div key={s.id} className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+                    <div key={s.id} className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-2xs">
                       <div className="flex justify-between items-start">
                         <div>
-                          <span className="text-[11px] font-bold text-amber-700">{s.brand} · {s.category}</span>
-                          <h3 className="text-lg font-extrabold text-[#16382B]">{s.name}</h3>
+                          <span className="text-xs font-bold text-amber-800">{s.brand} · {s.category}</span>
+                          <h3 className="text-lg font-extrabold text-slate-900">{s.name}</h3>
                         </div>
-                        <span className="px-2.5 py-1 bg-slate-100 rounded-lg font-mono text-xs font-bold text-slate-700">
+                        <span className="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-lg font-mono text-xs font-bold text-slate-800">
                           {s.gauge}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
+                      <p className="text-xs text-slate-700 leading-relaxed">{s.desc}</p>
                       <div className="grid grid-cols-3 gap-2 pt-1">
-                        <div className="bg-slate-50 p-2 rounded-lg text-center">
-                          <div className="text-[10px] text-slate-400">回彈速度</div>
-                          <div className="font-mono font-extrabold text-xs text-[#16382B]">{s.repulsion}/10</div>
+                        <div className="bg-slate-50 p-2 rounded-lg text-center border border-slate-100">
+                          <div className="text-[11px] font-semibold text-slate-600">回彈速度</div>
+                          <div className="font-mono font-extrabold text-sm text-emerald-800">{s.repulsion}/10</div>
                         </div>
-                        <div className="bg-slate-50 p-2 rounded-lg text-center">
-                          <div className="text-[10px] text-slate-400">擊球音效</div>
-                          <div className="font-mono font-extrabold text-xs text-[#16382B]">{s.sound}/10</div>
+                        <div className="bg-slate-50 p-2 rounded-lg text-center border border-slate-100">
+                          <div className="text-[11px] font-semibold text-slate-600">擊球音效</div>
+                          <div className="font-mono font-extrabold text-sm text-emerald-800">{s.sound}/10</div>
                         </div>
-                        <div className="bg-slate-50 p-2 rounded-lg text-center">
-                          <div className="text-[10px] text-slate-400">耐磨程度</div>
-                          <div className="font-mono font-extrabold text-xs text-[#16382B]">{s.durability}/10</div>
+                        <div className="bg-slate-50 p-2 rounded-lg text-center border border-slate-100">
+                          <div className="text-[11px] font-semibold text-slate-600">耐磨程度</div>
+                          <div className="font-mono font-extrabold text-sm text-emerald-800">{s.durability}/10</div>
                         </div>
                       </div>
                       <div className="pt-2 border-t border-slate-100">
-                        <span className="text-[11px] font-bold text-slate-500 block mb-1.5">可選配色：</span>
+                        <span className="text-xs font-bold text-slate-700 block mb-1.5">可選配色：</span>
                         <div className="flex flex-wrap gap-1.5">
                           {s.colors.map((c) => (
-                            <span key={c} className="px-2 py-0.5 bg-[#F6F7F5] border border-slate-200 rounded text-[11px] text-slate-700">
+                            <span key={c} className="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded text-xs font-medium text-slate-800">
                               {c}
                             </span>
                           ))}
@@ -1985,16 +1976,16 @@ export default function PaiMianV3Page() {
           </div>
         )}
 
-        {/* ==================== 4. 球拍比較 ==================== */}
+        {/* ==================== 4. 球拍比較（強化中桿、頭重、上手清晰度） ==================== */}
         {activeTab === 'compare' && (
           <div className="space-y-6">
             <div className="flex flex-wrap justify-between items-end gap-4">
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#16382B] uppercase tracking-widest">
+                <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase tracking-widest">
                   SPECIFICATION COMPARISON
                 </span>
-                <h2 className="text-3xl font-extrabold text-[#16382B]">球拍規格並排比較與差異分析</h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <h2 className="text-3xl font-extrabold text-slate-900">球拍規格並排比較與差異分析</h2>
+                <p className="text-xs text-slate-600 mt-1">
                   自動高亮標示各項量化指標最高值，協助你在最後 2–3 支候選拍之間做出決定。
                 </p>
               </div>
@@ -2009,26 +2000,26 @@ export default function PaiMianV3Page() {
             </div>
 
             {comparedRackets.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-5 shadow-xs">
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 text-[#16382B] mx-auto flex items-center justify-center">
+              <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-5 shadow-2xs">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 mx-auto flex items-center justify-center">
                   <IconScale className="w-6 h-6" />
                 </div>
                 <div className="max-w-md mx-auto space-y-1.5">
-                  <h3 className="text-lg font-extrabold text-[#16382B]">目前尚未加入任何球拍</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <h3 className="text-lg font-extrabold text-slate-900">目前尚未加入任何球拍</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     你可以先到「裝備資料庫」或「智慧選拍」點擊「+ 加入比較」，或直接載入下方熱門對比範本體驗功能：
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <button
                     onClick={() => setCompareIds(['yy-ax77p', 'vic-ars90k2', 'ln-axforce80'])}
-                    className="px-5 py-3 bg-[#16382B] text-white text-xs font-bold rounded-xl hover:bg-[#1e4a39] transition shadow-xs"
+                    className="px-5 py-3 bg-emerald-800 text-white text-xs font-bold rounded-xl hover:bg-emerald-700 transition shadow-2xs"
                   >
                     載入範本：三大品牌全能進攻旗艦對決 (77 Pro vs 90K II vs 雷霆 80)
                   </button>
                   <button
                     onClick={() => setCompareIds(['yy-arc7p', 'vic-tk9500', 'jnc-wind2000'])}
-                    className="px-5 py-3 bg-white border border-slate-300 text-slate-800 text-xs font-bold rounded-xl hover:border-[#16382B] transition"
+                    className="px-5 py-3 bg-white border border-slate-300 text-slate-800 text-xs font-bold rounded-xl hover:border-emerald-700 transition"
                   >
                     載入範本：千元入門神拍三強比較
                   </button>
@@ -2044,16 +2035,16 @@ export default function PaiMianV3Page() {
                 return (
                   <div className="space-y-6">
                     {comparedRackets.length >= 2 && (
-                      <div className="bg-[#16382B] text-white p-5 rounded-2xl flex flex-wrap gap-4 items-center justify-between text-xs">
+                      <div className="bg-emerald-50 border-2 border-emerald-200 text-slate-900 p-5 rounded-2xl flex flex-wrap gap-4 items-center justify-between text-xs">
                         <div className="space-y-1">
-                          <span className="text-[#D4AF37] font-mono font-bold uppercase">AUTO DIFF INSIGHT</span>
-                          <div className="text-sm font-bold">
+                          <span className="text-emerald-800 font-mono font-extrabold uppercase">AUTO DIFF INSIGHT</span>
+                          <div className="text-sm font-bold text-slate-900">
                             目前比較中，空拍起跳價差約{' '}
-                            <span className="text-[#D4AF37] font-mono">
+                            <span className="text-emerald-800 font-mono font-extrabold">
                               NT$ {(maxPrice - minPrice).toLocaleString()}
                             </span>
                             ；中桿最硬為{' '}
-                            <span className="underline">
+                            <span className="underline text-emerald-900">
                               {comparedRackets.find((r) => r.stiffnessScore === maxStiff)?.name}
                             </span>
                             （{maxStiff}/10）。
@@ -2061,115 +2052,135 @@ export default function PaiMianV3Page() {
                         </div>
                         <button
                           onClick={() => setActiveTab('database')}
-                          className="px-4 py-2 bg-white/15 hover:bg-white/25 rounded-lg font-bold"
+                          className="px-4 py-2 bg-emerald-800 text-white hover:bg-emerald-700 rounded-lg font-bold"
                         >
                           + 繼續新增比較
                         </button>
                       </div>
                     )}
 
-                    <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs">
-                      <table className="w-full text-left border-collapse text-xs">
+                    <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-2xs">
+                      <table className="w-full text-left border-collapse text-sm">
                         <thead>
-                          <tr className="border-b border-slate-200 bg-slate-50/70">
-                            <th className="p-4 text-slate-400 font-bold w-32">比較維度</th>
+                          <tr className="border-b-2 border-slate-200 bg-slate-100">
+                            <th className="p-4 text-slate-900 font-extrabold w-36 text-sm">比較維度</th>
                             {comparedRackets.map((r) => (
-                              <th key={r.id} className="p-4 min-w-[220px] align-top">
+                              <th key={r.id} className="p-4 min-w-[230px] align-top">
                                 <div className="flex justify-between items-start mb-2">
-                                  <span className="px-2 py-0.5 bg-[#16382B] text-white rounded text-[10px] font-bold">
+                                  <span className="px-2.5 py-0.5 bg-emerald-800 text-white rounded text-xs font-bold">
                                     {r.brand}
                                   </span>
                                   <button
                                     onClick={() => toggleCompare(r.id)}
-                                    className="text-[11px] text-red-500 hover:underline font-normal"
+                                    className="text-xs text-red-600 hover:underline font-bold"
                                   >
                                     移除
                                   </button>
                                 </div>
                                 <RacketBlueprint accentColor={r.accentColor} brand={r.brand} />
-                                <div className="text-base font-extrabold text-[#16382B] mt-2 text-center">{r.name}</div>
-                                <div className="text-[11px] text-slate-400 font-normal text-center">{r.generation}</div>
+                                <div className="text-base font-extrabold text-slate-900 mt-2 text-center">{r.name}</div>
+                                <div className="text-xs text-slate-600 font-semibold text-center">{r.generation}</div>
                               </th>
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-200">
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">台灣參考空拍價</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">台灣參考空拍價</td>
                             {comparedRackets.map((r) => (
                               <td key={r.id} className="p-4">
                                 <span
                                   className={`font-extrabold text-sm ${
                                     r.priceMin === minPrice && comparedRackets.length > 1
-                                      ? 'text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded'
+                                      ? 'text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded'
                                       : 'text-slate-900'
                                   }`}
                                 >
                                   {r.priceRange}
                                 </span>
                                 {r.priceMin === minPrice && comparedRackets.length > 1 && (
-                                  <span className="block text-[10px] text-emerald-700 font-bold mt-1">價格最親民</span>
+                                  <span className="block text-xs text-emerald-800 font-extrabold mt-1">價格最親民</span>
                                 )}
                               </td>
                             ))}
                           </tr>
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">中桿硬度 (1-10)</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">
+                              中桿硬度
+                              <span className="block text-[11px] font-semibold text-slate-600">1 軟彈 → 10 特硬</span>
+                            </td>
                             {comparedRackets.map((r) => (
-                              <td key={r.id} className="p-4">
+                              <td key={r.id} className="p-4 space-y-1.5">
                                 <div className="flex items-center space-x-2">
                                   <span
-                                    className={`font-mono font-extrabold text-sm ${
+                                    className={`font-mono font-extrabold text-base ${
                                       r.stiffnessScore === maxStiff && comparedRackets.length > 1
-                                        ? 'text-amber-700 bg-amber-50 px-2 py-0.5 rounded'
-                                        : ''
+                                        ? 'text-amber-950 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded'
+                                        : 'text-slate-900'
                                     }`}
                                   >
                                     {r.stiffnessScore} / 10
                                   </span>
                                   {r.stiffnessScore === maxStiff && comparedRackets.length > 1 && (
-                                    <span className="text-[10px] font-bold text-amber-700">最硬挺</span>
+                                    <span className="text-xs font-extrabold text-amber-800">最硬挺</span>
                                   )}
+                                </div>
+                                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                  <div style={{ width: `${r.stiffnessScore * 10}%` }} className="h-full bg-emerald-700" />
                                 </div>
                               </td>
                             ))}
                           </tr>
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">頭重感 (1-10)</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">
+                              頭重感
+                              <span className="block text-[11px] font-semibold text-slate-600">1 頭輕 → 10 極頭重</span>
+                            </td>
                             {comparedRackets.map((r) => (
-                              <td key={r.id} className="p-4">
+                              <td key={r.id} className="p-4 space-y-1.5">
                                 <div className="flex items-center space-x-2">
                                   <span
-                                    className={`font-mono font-extrabold text-sm ${
+                                    className={`font-mono font-extrabold text-base ${
                                       r.headHeavyScore === maxHead && comparedRackets.length > 1
-                                        ? 'text-red-700 bg-red-50 px-2 py-0.5 rounded'
-                                        : ''
+                                        ? 'text-red-950 bg-red-100 border border-red-300 px-2.5 py-0.5 rounded'
+                                        : 'text-slate-900'
                                     }`}
                                   >
                                     {r.headHeavyScore} / 10
                                   </span>
                                   {r.headHeavyScore === maxHead && comparedRackets.length > 1 && (
-                                    <span className="text-[10px] font-bold text-red-700">最頭重下壓</span>
+                                    <span className="text-xs font-extrabold text-red-700">最頭重下壓</span>
                                   )}
+                                </div>
+                                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                  <div style={{ width: `${r.headHeavyScore * 10}%` }} className="h-full bg-amber-600" />
                                 </div>
                               </td>
                             ))}
                           </tr>
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">上手門檻 (1-5)</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">
+                              上手門檻
+                              <span className="block text-[11px] font-semibold text-slate-600">Lv.1 新手 → Lv.5 職業</span>
+                            </td>
                             {comparedRackets.map((r) => (
-                              <td key={r.id} className="p-4 font-mono font-bold">
-                                Lv.{r.entryDifficulty} / 5
+                              <td key={r.id} className="p-4 space-y-1.5">
+                                <div className="font-mono font-extrabold text-base text-slate-900">
+                                  Lv.{r.entryDifficulty} / 5
+                                </div>
+                                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                  <div style={{ width: `${(r.entryDifficulty / 5) * 100}%` }} className="h-full bg-sky-700" />
+                                </div>
                               </td>
                             ))}
                           </tr>
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">可選重量與平衡</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">可選重量與平衡</td>
                             {comparedRackets.map((r) => (
-                              <td key={r.id} className="p-4 space-y-1">
+                              <td key={r.id} className="p-4 space-y-1 text-xs">
                                 {r.availableWeights.map((w) => (
-                                  <div key={w.weight} className="text-slate-700">
-                                    <b>{w.weight}：</b>
+                                  <div key={w.weight} className="text-slate-800 font-medium">
+                                    <b className="text-slate-950">{w.weight}：</b>
                                     {w.balancePoint}（上限 {w.maxTension}）
                                   </div>
                                 ))}
@@ -2177,17 +2188,17 @@ export default function PaiMianV3Page() {
                             ))}
                           </tr>
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">拍框結構</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">拍框結構</td>
                             {comparedRackets.map((r) => (
-                              <td key={r.id} className="p-4 text-slate-700">{r.frameType}</td>
+                              <td key={r.id} className="p-4 text-xs font-bold text-slate-800">{r.frameType}</td>
                             ))}
                           </tr>
                           <tr>
-                            <td className="p-4 font-bold text-slate-600">首選推薦配線</td>
+                            <td className="p-4 font-extrabold text-slate-900 bg-slate-50/70">首選推薦配線</td>
                             {comparedRackets.map((r) => (
-                              <td key={r.id} className="p-4">
-                                <div className="font-bold text-[#16382B]">{r.stringPairings[0]?.stringName}</div>
-                                <div className="text-slate-500">{r.stringPairings[0]?.tension}</div>
+                              <td key={r.id} className="p-4 text-xs">
+                                <div className="font-extrabold text-emerald-900">{r.stringPairings[0]?.stringName}</div>
+                                <div className="text-slate-700 font-semibold">{r.stringPairings[0]?.tension}</div>
                               </td>
                             ))}
                           </tr>
@@ -2203,14 +2214,14 @@ export default function PaiMianV3Page() {
 
         {/* ==================== 5. 知識與情報 ==================== */}
         {activeTab === 'wiki' && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-8 shadow-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-8 shadow-2xs">
             <div className="flex flex-wrap justify-between items-end gap-4 border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[11px] font-mono font-bold text-[#16382B] uppercase tracking-widest">
+                <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase tracking-widest">
                   KNOWLEDGE & MARKET INTEL
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#16382B]">選拍知識庫與市場情報</h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">選拍知識庫與市場情報</h2>
+                <p className="text-xs text-slate-600 mt-1">
                   文章內提及的球拍型號皆可直接點擊開啟單品規格視窗。
                 </p>
               </div>
@@ -2225,7 +2236,7 @@ export default function PaiMianV3Page() {
                     key={sub.id}
                     onClick={() => setWikiSection(sub.id as any)}
                     className={`px-4 py-2 text-xs font-extrabold rounded-xl transition ${
-                      wikiSection === sub.id ? 'bg-[#16382B] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      wikiSection === sub.id ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                     }`}
                   >
                     {sub.label}
@@ -2236,57 +2247,57 @@ export default function PaiMianV3Page() {
 
             {wikiSection === 'guide' && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs leading-relaxed">
-                <div className="p-5 rounded-2xl bg-[#F6F7F5] border border-slate-200 space-y-3">
-                  <h3 className="text-base font-extrabold text-[#16382B]">1. 穿線磅數怎麼選？</h3>
-                  <p className="text-slate-600">
-                    <b>19–22 磅（低磅高彈）：</b>線床形變大，利用「床墊彈簧效應」輕鬆把高遠球彈至底線，最適合初學者。
+                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h3 className="text-base font-extrabold text-slate-900">1. 穿線磅數怎麼選？</h3>
+                  <p className="text-slate-700">
+                    <b className="text-slate-900">19–22 磅（低磅高彈）：</b>線床形變大，利用「床墊彈簧效應」輕鬆把高遠球彈至底線，最適合初學者。
                   </p>
-                  <p className="text-slate-600">
-                    <b>23–25 磅（主流業餘）：</b>兼顧彈性與控球落點，適合多數社團球友。
+                  <p className="text-slate-700">
+                    <b className="text-slate-900">23–25 磅（主流業餘）：</b>兼顧彈性與控球落點，適合多數社團球友。
                   </p>
-                  <p className="text-slate-600">
-                    <b>26 磅以上（高張力）：</b>力量傳導零延遲，但需具備完整小臂內旋發力，代表拍如{' '}
-                    <button onClick={() => openRacketDetail(RACKETS_DB[1])} className="font-bold text-[#16382B] underline">
+                  <p className="text-slate-700">
+                    <b className="text-slate-900">26 磅以上（高張力）：</b>力量傳導零延遲，但需具備完整小臂內旋發力，代表拍如{' '}
+                    <button onClick={() => openRacketDetail(RACKETS_DB[1])} className="font-bold text-emerald-800 underline">
                       Astrox 88D Pro 三代
                     </button>
                     。
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#F6F7F5] border border-slate-200 space-y-3">
-                  <h3 className="text-base font-extrabold text-[#16382B]">2. 中桿軟硬與世代差異</h3>
-                  <p className="text-slate-600">
+                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h3 className="text-base font-extrabold text-slate-900">2. 中桿軟硬與世代差異</h3>
+                  <p className="text-slate-700">
                     中桿越軟越容易借力甩出球速（如入門首選{' '}
-                    <button onClick={() => openRacketDetail(RACKETS_DB[8])} className="font-bold text-[#16382B] underline">
+                    <button onClick={() => openRacketDetail(RACKETS_DB[8])} className="font-bold text-emerald-800 underline">
                       Arcsaber 7 Play
                     </button>
                     ）；中桿越硬則回彈越快、連貫越精準（如{' '}
-                    <button onClick={() => openRacketDetail(RACKETS_DB[3])} className="font-bold text-[#16382B] underline">
+                    <button onClick={() => openRacketDetail(RACKETS_DB[3])} className="font-bold text-emerald-800 underline">
                       Astrox 100ZZ
                     </button>
                     ）。
                   </p>
-                  <p className="text-slate-600">
+                  <p className="text-slate-700">
                     購買前務必確認「世代版本」，例如二代與三代在拍框厚度與平衡點上都有明顯調校差異。
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#F6F7F5] border border-slate-200 space-y-3">
-                  <h3 className="text-base font-extrabold text-[#16382B]">3. 拍框結構決定揮速</h3>
-                  <p className="text-slate-600">
-                    <b>破風框：</b>揮拍風阻小、平抽封網極快，代表如{' '}
-                    <button onClick={() => openRacketDetail(RACKETS_DB[4])} className="font-bold text-[#16382B] underline">
+                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h3 className="text-base font-extrabold text-slate-900">3. 拍框結構決定揮速</h3>
+                  <p className="text-slate-700">
+                    <b className="text-slate-900">破風框：</b>揮拍風阻小、平抽封網極快，代表如{' '}
+                    <button onClick={() => openRacketDetail(RACKETS_DB[4])} className="font-bold text-emerald-800 underline">
                       Nanoflare 800 Pro
                     </button>{' '}
                     與{' '}
-                    <button onClick={() => openRacketDetail(RACKETS_DB[10])} className="font-bold text-[#16382B] underline">
+                    <button onClick={() => openRacketDetail(RACKETS_DB[10])} className="font-bold text-emerald-800 underline">
                       神速 100X
                     </button>
                     。
                   </p>
-                  <p className="text-slate-600">
-                    <b>複合框：</b>結合破風揮速與盒框穩定度，代表如{' '}
-                    <button onClick={() => openRacketDetail(RACKETS_DB[0])} className="font-bold text-[#16382B] underline">
+                  <p className="text-slate-700">
+                    <b className="text-slate-900">複合框：</b>結合破風揮速與盒框穩定度，代表如{' '}
+                    <button onClick={() => openRacketDetail(RACKETS_DB[0])} className="font-bold text-emerald-800 underline">
                       Astrox 77 Pro
                     </button>
                     。
@@ -2299,8 +2310,8 @@ export default function PaiMianV3Page() {
               <div className="space-y-6">
                 <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-wrap gap-4 items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <IconSliders className="w-5 h-5 text-[#16382B]" />
-                    <span className="text-xs font-bold text-slate-700">套用資料庫球拍參數：</span>
+                    <IconSliders className="w-5 h-5 text-emerald-800" />
+                    <span className="text-xs font-bold text-slate-800">套用資料庫球拍參數：</span>
                     <select
                       value={matrixRacketId}
                       onChange={(e) => {
@@ -2310,7 +2321,7 @@ export default function PaiMianV3Page() {
                           setMatrixStiffness(found.stiffnessScore);
                         }
                       }}
-                      className="p-2 border border-slate-300 rounded-lg text-xs font-bold bg-white"
+                      className="p-2 border border-slate-300 rounded-lg text-xs font-bold bg-white text-slate-900"
                     >
                       {RACKETS_DB.map((r) => (
                         <option key={r.id} value={r.id}>
@@ -2319,18 +2330,18 @@ export default function PaiMianV3Page() {
                       ))}
                     </select>
                   </div>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-xs font-medium text-slate-600">
                     教學參考工具：觀察磅數與中桿剛性交互帶來的出球傾向
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-6">
-                    <div className="relative w-full aspect-square max-w-[380px] mx-auto bg-[#F6F7F5] border-2 border-slate-300 rounded-2xl overflow-hidden select-none">
-                      <div className="absolute top-3 left-3 text-[10px] font-bold text-slate-400">低磅借力 × 硬桿</div>
-                      <div className="absolute top-3 right-3 text-[10px] font-bold text-amber-700">高張力精準 × 硬桿</div>
-                      <div className="absolute bottom-3 left-3 text-[10px] font-bold text-emerald-700">低磅高彈 × 軟桿省力</div>
-                      <div className="absolute bottom-3 right-3 text-[10px] font-bold text-blue-700">高張力快彈 × 彈性桿</div>
+                    <div className="relative w-full aspect-square max-w-[380px] mx-auto bg-slate-50 border-2 border-slate-300 rounded-2xl overflow-hidden select-none">
+                      <div className="absolute top-3 left-3 text-[11px] font-bold text-slate-600">低磅借力 × 硬桿</div>
+                      <div className="absolute top-3 right-3 text-[11px] font-bold text-amber-800">高張力精準 × 硬桿</div>
+                      <div className="absolute bottom-3 left-3 text-[11px] font-bold text-emerald-800">低磅高彈 × 軟桿省力</div>
+                      <div className="absolute bottom-3 right-3 text-[11px] font-bold text-sky-800">高張力快彈 × 彈性桿</div>
 
                       <div className="absolute top-0 bottom-0 left-1/2 w-[1px] bg-slate-300" />
                       <div className="absolute left-0 right-0 top-1/2 h-[1px] bg-slate-300" />
@@ -2342,8 +2353,8 @@ export default function PaiMianV3Page() {
                         }}
                         className="absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-150 flex flex-col items-center"
                       >
-                        <div className="w-4 h-4 rounded-full bg-[#16382B] border-2 border-[#D4AF37] shadow" />
-                        <span className="mt-1 px-2 py-0.5 bg-[#16382B] text-white text-[10px] font-bold rounded whitespace-nowrap">
+                        <div className="w-4 h-4 rounded-full bg-emerald-800 border-2 border-amber-400 shadow" />
+                        <span className="mt-1 px-2 py-0.5 bg-emerald-800 text-white text-[10px] font-bold rounded whitespace-nowrap">
                           {matrixTension} lbs · 硬度 {matrixStiffness}/10
                         </span>
                       </div>
@@ -2352,9 +2363,9 @@ export default function PaiMianV3Page() {
 
                   <div className="lg:col-span-6 space-y-5">
                     <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                      <div className="flex justify-between text-xs font-bold">
+                      <div className="flex justify-between text-xs font-bold text-slate-800">
                         <span>穿線磅數 (X 軸)</span>
-                        <span className="font-mono text-[#16382B]">{matrixTension} lbs</span>
+                        <span className="font-mono text-emerald-800">{matrixTension} lbs</span>
                       </div>
                       <input
                         type="range"
@@ -2362,14 +2373,14 @@ export default function PaiMianV3Page() {
                         max={30}
                         value={matrixTension}
                         onChange={(e) => setMatrixTension(Number(e.target.value))}
-                        className="w-full accent-[#16382B]"
+                        className="w-full accent-emerald-800"
                       />
                     </div>
 
                     <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                      <div className="flex justify-between text-xs font-bold">
+                      <div className="flex justify-between text-xs font-bold text-slate-800">
                         <span>中桿硬度等級 (Y 軸)</span>
-                        <span className="font-mono text-[#16382B]">{matrixStiffness} / 10</span>
+                        <span className="font-mono text-emerald-800">{matrixStiffness} / 10</span>
                       </div>
                       <input
                         type="range"
@@ -2382,8 +2393,8 @@ export default function PaiMianV3Page() {
                     </div>
 
                     <div className="p-5 bg-white rounded-xl border border-slate-200 text-xs space-y-2">
-                      <div className="font-extrabold text-sm text-[#16382B]">目前配置擊球物理傾向</div>
-                      <p className="text-slate-600 leading-relaxed">
+                      <div className="font-extrabold text-sm text-slate-900">目前配置擊球物理傾向</div>
+                      <p className="text-slate-700 leading-relaxed">
                         {matrixTension >= 24 && matrixStiffness >= 6
                           ? '偏向「直接傳導與精準落點」：擊球形變小、網前搓放與殺球落點指向性高，需具備穩定小臂發力來打透線床。'
                           : matrixTension < 24 && matrixStiffness < 6
@@ -2412,16 +2423,16 @@ export default function PaiMianV3Page() {
                     racketId: 'yy-ax88dp-3',
                   },
                 ].map((article, i) => (
-                  <div key={i} className="p-5 rounded-2xl bg-[#F6F7F5] border border-slate-200 space-y-2">
-                    <span className="text-[11px] font-mono font-bold text-amber-700">{article.date}</span>
-                    <h3 className="text-base font-extrabold text-[#16382B]">{article.title}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{article.body}</p>
+                  <div key={i} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <span className="text-xs font-mono font-bold text-amber-800">{article.date}</span>
+                    <h3 className="text-base font-extrabold text-slate-900">{article.title}</h3>
+                    <p className="text-xs text-slate-700 leading-relaxed">{article.body}</p>
                     <button
                       onClick={() => {
                         const r = RACKETS_DB.find((item) => item.id === article.racketId);
                         if (r) openRacketDetail(r);
                       }}
-                      className="text-xs font-bold text-[#16382B] hover:underline pt-1 inline-flex items-center space-x-1"
+                      className="text-xs font-extrabold text-emerald-800 hover:underline pt-1 inline-flex items-center space-x-1"
                     >
                       <span>查看文中提及球拍詳細規格</span>
                       <IconArrowRight className="w-3.5 h-3.5" />
@@ -2434,20 +2445,20 @@ export default function PaiMianV3Page() {
         )}
       </main>
 
-      {/* 全站底部浮動比較列 */}
+      {/* 全站底部浮動比較列（改為亮白高對比卡片） */}
       {compareIds.length > 0 && activeTab !== 'compare' && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-[#16382B] text-white rounded-2xl px-4 py-3 shadow-2xl border border-emerald-700/80 flex flex-wrap items-center justify-between gap-3">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-white text-slate-900 rounded-2xl px-4 py-3 shadow-xl border-2 border-emerald-700 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-            <span className="text-xs font-bold text-[#D4AF37] mr-1">比較清單 ({compareIds.length}/3)：</span>
+            <span className="text-xs font-extrabold text-emerald-800 mr-1">比較清單 ({compareIds.length}/3)：</span>
             {comparedRackets.map((r) => (
               <span
                 key={r.id}
-                className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-white/15 rounded-lg text-xs font-semibold"
+                className="inline-flex items-center space-x-1.5 px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-slate-900 rounded-lg text-xs font-bold"
               >
                 <span>{r.name}</span>
                 <button
                   onClick={() => toggleCompare(r.id)}
-                  className="text-slate-300 hover:text-white ml-1 font-bold"
+                  className="text-slate-500 hover:text-red-600 ml-1 font-extrabold"
                   aria-label="移除"
                 >
                   ×
@@ -2459,15 +2470,15 @@ export default function PaiMianV3Page() {
           <div className="flex items-center space-x-2 ml-auto">
             <button
               onClick={() => setCompareIds([])}
-              className="text-xs text-slate-300 hover:text-white px-2 py-1"
+              className="text-xs font-bold text-slate-600 hover:text-red-600 px-2 py-1"
             >
               清空
             </button>
             <button
               onClick={() => setActiveTab('compare')}
-              className="px-4 py-2 bg-[#D4AF37] text-slate-950 text-xs font-extrabold rounded-xl hover:opacity-95 transition flex items-center space-x-1.5"
+              className="px-4 py-2 bg-emerald-800 text-white text-xs font-extrabold rounded-xl hover:bg-emerald-700 transition flex items-center space-x-1.5"
             >
-              <IconScale className="w-3.5 h-3.5" />
+              <IconScale className="w-3.5 h-3.5 text-amber-300" />
               <span>開始比較</span>
             </button>
           </div>
@@ -2476,24 +2487,24 @@ export default function PaiMianV3Page() {
 
       {/* 單品詳情視窗 */}
       {detailRacket && (
-        <div className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200">
             <div className="flex justify-between items-start border-b border-slate-100 pb-4">
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 bg-[#16382B] text-white text-xs font-bold rounded">
+                  <span className="px-2.5 py-0.5 bg-emerald-800 text-white text-xs font-bold rounded">
                     {detailRacket.brand} · {detailRacket.levelTag}
                   </span>
-                  <span className="text-xs font-semibold text-slate-500">{detailRacket.generation}</span>
+                  <span className="text-xs font-semibold text-slate-600">{detailRacket.generation}</span>
                 </div>
-                <h3 className="text-2xl font-extrabold text-[#16382B] mt-2">{detailRacket.name}</h3>
-                <p className="text-sm font-bold text-slate-700 mt-0.5">
+                <h3 className="text-2xl font-extrabold text-slate-900 mt-2">{detailRacket.name}</h3>
+                <p className="text-sm font-bold text-slate-800 mt-0.5">
                   台灣參考空拍價：{detailRacket.priceRange}
                 </p>
               </div>
               <button
                 onClick={() => setDetailRacket(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700"
               >
                 ✕
               </button>
@@ -2506,13 +2517,13 @@ export default function PaiMianV3Page() {
               <div className="sm:col-span-7 space-y-3">
                 <SegmentedMeter label="中桿硬度" value={detailRacket.stiffnessScore} lowText="偏軟" highText="特硬" />
                 <SegmentedMeter label="頭重感" value={detailRacket.headHeavyScore} lowText="頭輕" highText="極頭重" accentClass="bg-amber-600" />
-                <SegmentedMeter label="上手門檻" value={detailRacket.entryDifficulty} max={5} lowText="新手友善" highText="職業級難度" accentClass="bg-slate-700" />
+                <SegmentedMeter label="上手門檻" value={detailRacket.entryDifficulty} max={5} lowText="新手友善" highText="職業級難度" accentClass="bg-sky-700" />
               </div>
             </div>
 
-            <div className="bg-[#F6F7F5] p-4 rounded-xl border border-slate-200 space-y-3">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#16382B]">選擇重量版本檢視對應參數：</span>
+                <span className="text-xs font-extrabold text-slate-900">選擇重量版本檢視對應參數：</span>
                 <div className="flex space-x-1.5">
                   {detailRacket.availableWeights.map((w) => (
                     <button
@@ -2520,8 +2531,8 @@ export default function PaiMianV3Page() {
                       onClick={() => setSelectedDetailWeight(w.weight)}
                       className={`px-3 py-1 rounded-lg font-mono text-xs font-extrabold transition ${
                         selectedDetailWeight === w.weight
-                          ? 'bg-[#16382B] text-white'
-                          : 'bg-white text-slate-700 border border-slate-300'
+                          ? 'bg-emerald-800 text-white'
+                          : 'bg-white text-slate-800 border border-slate-300'
                       }`}
                     >
                       {w.weight}
@@ -2534,18 +2545,18 @@ export default function PaiMianV3Page() {
                   detailRacket.availableWeights.find((w) => w.weight === selectedDetailWeight) ||
                   detailRacket.availableWeights[0];
                 return (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white p-3 rounded-lg border border-slate-200/80">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white p-3 rounded-lg border border-slate-200">
                     <div>
-                      <span className="text-slate-400 block text-[10px]">空拍平衡點</span>
-                      <span className="font-bold text-slate-800">{activeSpec.balancePoint}</span>
+                      <span className="text-slate-600 block text-[11px] font-medium">空拍平衡點</span>
+                      <span className="font-bold text-slate-900">{activeSpec.balancePoint}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">原廠建議最高磅數</span>
-                      <span className="font-bold text-slate-800">{activeSpec.maxTension}</span>
+                      <span className="text-slate-600 block text-[11px] font-medium">原廠建議最高磅數</span>
+                      <span className="font-bold text-slate-900">{activeSpec.maxTension}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px]">版本揮感定位</span>
-                      <span className="font-bold text-[#16382B]">{activeSpec.swingNote}</span>
+                      <span className="text-slate-600 block text-[11px] font-medium">版本揮感定位</span>
+                      <span className="font-bold text-emerald-900">{activeSpec.swingNote}</span>
                     </div>
                   </div>
                 );
@@ -2553,29 +2564,29 @@ export default function PaiMianV3Page() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                 <div className="font-extrabold text-emerald-950">適合族群</div>
-                <p className="text-emerald-900 leading-relaxed">{detailRacket.suitableFor}</p>
+                <p className="text-emerald-950 leading-relaxed">{detailRacket.suitableFor}</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-red-50/60 border border-red-200 space-y-1">
+              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 space-y-1">
                 <div className="font-extrabold text-red-950">較不建議族群</div>
-                <p className="text-red-900 leading-relaxed">{detailRacket.notRecommendedFor}</p>
+                <p className="text-red-950 leading-relaxed">{detailRacket.notRecommendedFor}</p>
               </div>
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="font-extrabold text-[#16382B]">推薦羽球線與磅數搭配（{detailRacket.stringPairings.length} 組實戰方案）：</div>
+              <div className="font-extrabold text-slate-900">推薦羽球線與磅數搭配（{detailRacket.stringPairings.length} 組實戰方案）：</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {detailRacket.stringPairings.map((sp, i) => (
                   <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-slate-900">{sp.stringName}</span>
-                      <span className="px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-bold text-[10px]">
+                      <span className="px-2 py-0.5 bg-amber-100 text-amber-950 rounded font-bold text-[10px]">
                         {sp.tag}
                       </span>
                     </div>
-                    <div className="font-mono font-bold text-[#16382B]">{sp.tension}</div>
-                    <p className="text-slate-500 text-[11px]">{sp.note}</p>
+                    <div className="font-mono font-bold text-emerald-800">{sp.tension}</div>
+                    <p className="text-slate-600 text-[11px]">{sp.note}</p>
                   </div>
                 ))}
               </div>
@@ -2583,7 +2594,7 @@ export default function PaiMianV3Page() {
 
             {detailRacket.alternatives.length > 0 && (
               <div className="space-y-2 text-xs">
-                <div className="font-extrabold text-[#16382B]">跨品牌同定位替代拍（平替 / 競品參考）：</div>
+                <div className="font-extrabold text-slate-900">跨品牌同定位替代拍（平替 / 競品參考）：</div>
                 <div className="flex flex-wrap gap-2">
                   {detailRacket.alternatives.map((altId) => {
                     const alt = RACKETS_DB.find((r) => r.id === altId);
@@ -2592,10 +2603,10 @@ export default function PaiMianV3Page() {
                       <button
                         key={alt.id}
                         onClick={() => openRacketDetail(alt)}
-                        className="px-3 py-2 rounded-xl border border-slate-200 hover:border-[#16382B] bg-slate-50 text-left transition"
+                        className="px-3 py-2 rounded-xl border border-slate-200 hover:border-emerald-700 bg-slate-50 text-left transition"
                       >
-                        <div className="font-bold text-[#16382B]">{alt.brand} {alt.name}</div>
-                        <div className="text-[10px] text-slate-500">{alt.priceRange}</div>
+                        <div className="font-bold text-slate-900">{alt.brand} {alt.name}</div>
+                        <div className="text-[11px] text-slate-600">{alt.priceRange}</div>
                       </button>
                     );
                   })}
@@ -2603,10 +2614,10 @@ export default function PaiMianV3Page() {
               </div>
             )}
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-              <div className="font-bold text-slate-800">台灣實體經銷與穿線參考：</div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+              <div className="font-bold text-slate-900">台灣實體經銷與穿線參考：</div>
               <p>大台北地區（大翔羽球、一線花羽球）、中台灣（無差別體育）等認證經銷門市皆提供現場試揮與專業電腦穿線服務。</p>
-              <div className="text-[10px] text-slate-400 pt-1">資料最後檢核更新：{detailRacket.updatedAt}</div>
+              <div className="text-[11px] text-slate-500 pt-1">資料最後檢核更新：{detailRacket.updatedAt}</div>
             </div>
 
             <div className="flex gap-3 pt-1">
@@ -2615,7 +2626,7 @@ export default function PaiMianV3Page() {
                   toggleCompare(detailRacket.id);
                   setDetailRacket(null);
                 }}
-                className="flex-1 py-3 bg-[#16382B] text-white text-xs font-bold rounded-xl hover:bg-[#1e4a39]"
+                className="flex-1 py-3 bg-emerald-800 text-white text-xs font-bold rounded-xl hover:bg-emerald-700"
               >
                 {compareIds.includes(detailRacket.id) ? '已加入比較清單' : '+ 加入比較清單'}
               </button>
@@ -2626,7 +2637,7 @@ export default function PaiMianV3Page() {
                   setFeedbackContent(`想回報「${detailRacket.brand} ${detailRacket.name}」的規格或價格資訊：`);
                   setShowFeedbackModal(true);
                 }}
-                className="px-4 py-3 border border-slate-300 text-slate-600 text-xs font-bold rounded-xl hover:bg-slate-50"
+                className="px-4 py-3 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl hover:bg-slate-50"
               >
                 規格勘誤回報
               </button>
@@ -2637,16 +2648,16 @@ export default function PaiMianV3Page() {
 
       {/* 規格勘誤 / 許願新增型號表單 */}
       {showFeedbackModal && (
-        <div className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+        <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl border border-slate-200">
             <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-              <h3 className="text-lg font-extrabold text-[#16382B]">規格勘誤 ＆ 許願新增型號</h3>
+              <h3 className="text-lg font-extrabold text-slate-900">規格勘誤 ＆ 許願新增型號</h3>
               <button
                 onClick={() => {
                   setShowFeedbackModal(false);
                   setFeedbackSubmitted(false);
                 }}
-                className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold"
+                className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700"
               >
                 ✕
               </button>
@@ -2654,11 +2665,11 @@ export default function PaiMianV3Page() {
 
             {feedbackSubmitted ? (
               <div className="py-6 text-center space-y-3">
-                <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center">
                   <IconCheck className="w-5 h-5" />
                 </div>
-                <div className="font-bold text-[#16382B]">已收到你的回報與許願！</div>
-                <p className="text-xs text-slate-500">我們會在下一次資料庫例行更新時進行查核與收錄。</p>
+                <div className="font-bold text-slate-900">已收到你的回報與許願！</div>
+                <p className="text-xs text-slate-600">我們會在下一次資料庫例行更新時進行查核與收錄。</p>
               </div>
             ) : (
               <div className="space-y-4 text-xs">
@@ -2666,7 +2677,7 @@ export default function PaiMianV3Page() {
                   <button
                     onClick={() => setFeedbackType('wish')}
                     className={`flex-1 py-2 rounded-lg font-bold border ${
-                      feedbackType === 'wish' ? 'bg-[#16382B] text-white border-[#16382B]' : 'border-slate-300 text-slate-600'
+                      feedbackType === 'wish' ? 'bg-emerald-800 text-white border-emerald-800' : 'border-slate-300 text-slate-800'
                     }`}
                   >
                     許願新增球拍/球線
@@ -2674,7 +2685,7 @@ export default function PaiMianV3Page() {
                   <button
                     onClick={() => setFeedbackType('fix')}
                     className={`flex-1 py-2 rounded-lg font-bold border ${
-                      feedbackType === 'fix' ? 'bg-[#16382B] text-white border-[#16382B]' : 'border-slate-300 text-slate-600'
+                      feedbackType === 'fix' ? 'bg-emerald-800 text-white border-emerald-800' : 'border-slate-300 text-slate-800'
                     }`}
                   >
                     回報規格/價格勘誤
@@ -2690,7 +2701,7 @@ export default function PaiMianV3Page() {
                   }
                   value={feedbackContent}
                   onChange={(e) => setFeedbackContent(e.target.value)}
-                  className="w-full p-3 border border-slate-300 rounded-xl text-xs"
+                  className="w-full p-3 border border-slate-300 rounded-xl text-xs text-slate-900"
                 />
 
                 <button
@@ -2700,7 +2711,7 @@ export default function PaiMianV3Page() {
                       setFeedbackContent('');
                     }
                   }}
-                  className="w-full py-3 bg-[#16382B] text-white font-bold rounded-xl hover:bg-[#1e4a39]"
+                  className="w-full py-3 bg-emerald-800 text-white font-bold rounded-xl hover:bg-emerald-700"
                 >
                   送出回報
                 </button>
@@ -2710,12 +2721,12 @@ export default function PaiMianV3Page() {
         </div>
       )}
 
-      {/* 頁尾 */}
-      <footer className="bg-[#16382B] text-slate-300 py-8 text-xs border-t border-emerald-950 mt-16">
+      {/* 頁尾（改為清爽淺底深字高對比） */}
+      <footer className="bg-white text-slate-700 py-8 text-xs border-t border-slate-200 mt-16">
         <div className="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="space-y-1 text-center sm:text-left">
-            <div className="font-extrabold text-white">拍面 PaiMian | 台灣羽球裝備探索與智慧選拍</div>
-            <div className="text-slate-400">
+            <div className="font-extrabold text-slate-900">拍面 PaiMian | 台灣羽球裝備探索與智慧選拍</div>
+            <div className="text-slate-600">
               資料最後更新日期：2026 年 12 月 2 日 · 台灣參考空拍價僅供預算評估，實際成交價依各實體門市為準。
             </div>
           </div>
@@ -2725,7 +2736,7 @@ export default function PaiMianV3Page() {
               setFeedbackSubmitted(false);
               setShowFeedbackModal(true);
             }}
-            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/15 transition shrink-0"
+            className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold rounded-xl border border-emerald-200 transition shrink-0"
           >
             規格勘誤 / 許願新增型號
           </button>
