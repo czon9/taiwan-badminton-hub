@@ -1,5 +1,6 @@
 'use client';
 
+import { RACKETS_CATALOG, type CatalogRacket } from './data/racketsCatalog';
 import { useState } from 'react';
 
 interface WeightSpec {
@@ -18,7 +19,8 @@ interface StringPairing {
 
 interface RacketItem {
   id: string;
-  brand: 'Yonex' | 'VICTOR' | 'Li-Ning' | 'Fleet' | 'Mizuno' | 'JNICE';
+  image?: string;
+  brand: 'Yonex' | 'VICTOR' | 'Li-Ning' | 'Fleet' | 'Mizuno' | 'JNICE' | 'MMOA';
   series: string;
   name: string;
   generation: string;
@@ -56,7 +58,7 @@ interface StringItem {
   desc: string;
 }
 
-const RACKETS_DB: RacketItem[] = [
+const BASE_RACKETS_DB: RacketItem[] = [
   {
     id: 'yy-ax77p',
     brand: 'Yonex',
@@ -693,6 +695,99 @@ const RACKETS_DB: RacketItem[] = [
   },
 ];
 
+const BRAND_ACCENT_MAP: Record<CatalogRacket['brand'], string> = {
+  Yonex: '#E11D48',
+  VICTOR: '#2563EB',
+  'Li-Ning': '#DC2626',
+  Fleet: '#059669',
+  Mizuno: '#0284C7',
+  JNICE: '#7C3AED',
+  MMOA: '#D97706',
+};
+
+const normalizeRacketKey = (brand: string, name: string): string => {
+  const cleanName = name
+    .replace(/（[^）]*）|\([^)]*\)/g, '')
+    .replace(/^(yonex|victor|li-ning|lining|fleet|mizuno|jnice|mmoa)\s+/i, '')
+    .replace(/[\u4e00-\u9fff]+/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+  return `${brand.toLowerCase().replace(/[^a-z0-9]/g, '')}::${cleanName}`;
+};
+
+const inferStyle = (item: CatalogRacket): RacketItem['style'] => {
+  if (item.headHeavyScore >= 7) return 'Attack';
+  if (item.headHeavyScore <= 4) return 'Speed';
+  const s = item.series.toLowerCase();
+  if (s.includes('control') || s.includes('arc') || s.includes('halbertec')) {
+    return 'Control';
+  }
+  return 'Balanced';
+};
+
+const inferStyleTag = (style: RacketItem['style']): string => {
+  switch (style) {
+    case 'Attack':
+      return '後場重壓進攻';
+    case 'Speed':
+      return '極速平抽連貫';
+    case 'Control':
+      return '精準控球落點';
+    default:
+      return '攻守均衡連貫';
+  }
+};
+
+const inferLevel = (diff: number): RacketItem['level'] =>
+  diff <= 1 ? 'ENTRY' : diff === 2 ? 'MID' : 'PRO';
+
+const inferLevelTag = (level: RacketItem['level']): string =>
+  level === 'ENTRY' ? '入門好上手' : level === 'MID' ? '進階社團主力' : '高階旗艦';
+
+const buildMergedRacketsDb = (): RacketItem[] => {
+  const template = BASE_RACKETS_DB[0];
+  const merged = BASE_RACKETS_DB.map((r) => ({ ...r }));
+  const keyToIndex = new Map<string, number>();
+  merged.forEach((r, idx) => {
+    keyToIndex.set(normalizeRacketKey(r.brand, r.name), idx);
+  });
+
+  for (const item of RACKETS_CATALOG) {
+    const key = normalizeRacketKey(item.brand, item.name);
+    const existingIdx = keyToIndex.get(key);
+    if (existingIdx !== undefined && !merged[existingIdx].image) {
+      merged[existingIdx].image = item.image;
+      continue;
+    }
+    const style = inferStyle(item);
+    const level = inferLevel(item.entryDifficulty);
+    merged.push({
+      ...template,
+      id: item.id,
+      brand: item.brand,
+      series: item.series,
+      name: item.name,
+      generation: item.generation,
+      level,
+      levelTag: inferLevelTag(level),
+      style,
+      styleTag: inferStyleTag(style),
+      stiffnessScore: item.stiffnessScore,
+      headHeavyScore: item.headHeavyScore,
+      entryDifficulty: item.entryDifficulty,
+      priceMin: item.priceMin,
+      priceMax: item.priceMax,
+      priceRange: `NT$ ${item.priceMin.toLocaleString()} - ${item.priceMax.toLocaleString()}`,
+      frameType: '破風盒型複合框 (初稿參考)',
+      accentColor: BRAND_ACCENT_MAP[item.brand],
+      image: item.image,
+    });
+  }
+  return merged;
+};
+
+const RACKETS_DB: RacketItem[] = buildMergedRacketsDb();
+
 const STRINGS_DB: StringItem[] = [
   { id: 'yy-66um', brand: 'Yonex', name: 'BG-66 Ultimax (BG66UM)', gauge: '0.65 mm', category: '高彈極速', repulsion: 10, durability: 6, sound: 10, colors: ['耀目白', '螢光黃', '炫彩紅', '冰藍', '櫻花粉', '極光黑'], desc: '全球最受歡迎的高彈細線，擊球金屬音響亮，高遠球與殺球回彈極快。' },
   { id: 'yy-65', brand: 'Yonex', name: 'BG-65', gauge: '0.70 mm', category: '耐打長青', repulsion: 7, durability: 10, sound: 7, colors: ['經典白', '曜石黑', '活力橘', '寶藍', '草綠', '螢光黃'], desc: '羽球界普及度最高的耐打粗線，耐用度頂級，適合新手與學校球隊。' },
@@ -1265,6 +1360,17 @@ export default function PaiMianV3Page() {
                         <div className="p-4 space-y-3">
                           <div>
                             <div className="text-xs text-slate-600 font-semibold">{racket.levelTag}</div>
+                            {/* racket-auto-img */}
+                            {racket.image && (
+                              <div className="mb-3 overflow-hidden rounded-lg bg-white p-2">
+                                <img
+                                  src={racket.image}
+                                  alt={racket.name}
+                                  className="h-44 w-full object-contain"
+                                  loading="lazy"
+                                />
+                              </div>
+                            )}
                             <h3 className="font-extrabold text-base text-slate-900 line-clamp-1">{racket.name}</h3>
                           </div>
 
@@ -1527,7 +1633,7 @@ export default function PaiMianV3Page() {
                       <div>
                         <label className="block text-sm font-bold text-slate-800 mb-2">Q7. 品牌偏好</label>
                         <div className="flex flex-wrap gap-2">
-                          {['ALL', 'Yonex', 'VICTOR', 'Li-Ning', 'Fleet', 'JNICE'].map((b) => (
+                          {['ALL', 'Yonex', 'VICTOR', 'Li-Ning', 'Fleet', 'JNICE', 'MMOA'].map((b) => (
                             <button
                               key={b}
                               onClick={() => setAnswers({ ...answers, brandPref: b })}
@@ -1750,7 +1856,7 @@ export default function PaiMianV3Page() {
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-2xs">
                   <div className="flex flex-wrap gap-2 items-center">
                     <span className="text-xs font-bold text-slate-700 mr-1">品牌：</span>
-                    {['ALL', 'Yonex', 'VICTOR', 'Li-Ning', 'Fleet', 'JNICE'].map((b) => (
+                    {['ALL', 'Yonex', 'VICTOR', 'Li-Ning', 'Fleet', 'JNICE', 'MMOA'].map((b) => (
                       <button
                         key={b}
                         onClick={() => setSelectedBrand(b)}
@@ -1839,6 +1945,17 @@ export default function PaiMianV3Page() {
                                 <div className="text-xs font-semibold text-slate-600">
                                   {racket.series} · {racket.levelTag}
                                 </div>
+                                {/* racket-auto-img */}
+                                {racket.image && (
+                                  <div className="mb-3 overflow-hidden rounded-lg bg-white p-2">
+                                    <img
+                                      src={racket.image}
+                                      alt={racket.name}
+                                      className="h-44 w-full object-contain"
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                )}
                                 <h3 className="text-lg font-extrabold text-slate-900">{racket.name}</h3>
                               </div>
                               <div className="flex gap-1 shrink-0">
@@ -2078,6 +2195,17 @@ export default function PaiMianV3Page() {
                                   </button>
                                 </div>
                                 <RacketBlueprint accentColor={r.accentColor} brand={r.brand} />
+                                {/* racket-auto-img */}
+                                {r.image && (
+                                  <div className="mb-3 overflow-hidden rounded-lg bg-white p-2">
+                                    <img
+                                      src={r.image}
+                                      alt={r.name}
+                                      className="h-44 w-full object-contain"
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                )}
                                 <div className="text-base font-extrabold text-slate-900 mt-2 text-center">{r.name}</div>
                                 <div className="text-xs text-slate-600 font-semibold text-center">{r.generation}</div>
                               </th>
