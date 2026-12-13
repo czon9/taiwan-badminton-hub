@@ -745,8 +745,7 @@ const inferLevelTag = (level: RacketItem['level']): string =>
   level === 'ENTRY' ? '入門好上手' : level === 'MID' ? '進階社團主力' : '高階旗艦';
 
 // --- manual-racket-bindings-start ---
-const MANUAL_CATALOG_BINDINGS: Array<[string, string]> = [["Astrox 88D Pro", "yonex-astrox-88d-pro"], ["Astrox 88 Game", "yonex-astrox-88d-game"], ["白羽刃", "jnice-white-blade"]];
-const MANUAL_DIRECT_IMAGES: Array<[string, string]> = [];
+const MANUAL_DIRECT_IMAGES: Array<[string, string]> = [["Astrox 88D Pro", "/rackets/yonex-astrox-88d-pro.jpeg"], ["Astrox 88 Game", "/rackets/yonex-astrox-88d-game.jpg"], ["Arcsaber 7 Play", "/rackets/yonex-arcsaber-7-play.jpeg"], ["Ryuga II Pro", "/rackets/victor-thruster-ryuga-ii-pro.webp"], ["Auraspeed 100X", "/rackets/victor-auraspeed-100x.jpeg"], ["Auraspeed 90K II", "/rackets/victor-auraspeed-90k-ii.webp"], ["Auraspeed 9000", "/rackets/victor-auraspeed-9000.webp"], ["Challenge 9500", "/rackets/victor-challenger-9500.jpeg"], ["白羽刃", "/rackets/jnice-white-blade.png"]];
 // --- manual-racket-bindings-end ---
 const buildMergedRacketsDb = (): RacketItem[] => {
   const template = BASE_RACKETS_DB[0];
@@ -756,32 +755,23 @@ const buildMergedRacketsDb = (): RacketItem[] => {
     keyToIndex.set(normalizeRacketKey(r.brand, r.name), idx);
   });
 
-  const catalogById = new Map(RACKETS_CATALOG.map((it) => [it.id, it]));
-  const consumedCatalogIds = new Set<string>();
-
-  for (const [nameSubstr, catalogId] of MANUAL_CATALOG_BINDINGS) {
-    const catItem = catalogById.get(catalogId);
-    if (!catItem) continue;
-    const idx = merged.findIndex((r) => r.name.includes(nameSubstr));
-    if (idx !== -1 && !merged[idx].image) {
-      merged[idx].image = catItem.image;
-      consumedCatalogIds.add(catalogId);
-    }
-  }
-
+  const consumedImages = new Set<string>();
   for (const [nameSubstr, imgPath] of MANUAL_DIRECT_IMAGES) {
     const idx = merged.findIndex((r) => r.name.includes(nameSubstr));
-    if (idx !== -1 && !merged[idx].image) {
+    if (idx !== -1) {
       merged[idx].image = imgPath;
+      consumedImages.add(imgPath);
     }
   }
 
   for (const item of RACKETS_CATALOG) {
-    if (consumedCatalogIds.has(item.id)) continue;
+    if (consumedImages.has(item.image)) continue;
     const key = normalizeRacketKey(item.brand, item.name);
     const existingIdx = keyToIndex.get(key);
-    if (existingIdx !== undefined && !merged[existingIdx].image) {
-      merged[existingIdx].image = item.image;
+    if (existingIdx !== undefined) {
+      if (!merged[existingIdx].image) {
+        merged[existingIdx].image = item.image;
+      }
       continue;
     }
     const style = inferStyle(item);
@@ -900,32 +890,7 @@ function IconSliders({ className = 'w-4 h-4' }: { className?: string }) {
 function RacketBlueprint({ accentColor = '#16382B', brand = 'Yonex' }: { accentColor?: string; brand?: string }) {
   return (
     <div className="relative w-28 h-36 mx-auto flex items-center justify-center select-none">
-      <svg viewBox="0 0 120 160" className="w-full h-full drop-shadow-sm">
-        <ellipse cx="60" cy="48" rx="30" ry="38" fill="none" stroke="#1E293B" strokeWidth="4.5" />
-        <path d="M33 34 A 30 38 0 0 1 87 34" fill="none" stroke={accentColor} strokeWidth="5" strokeLinecap="round" />
-        <path d="M36 68 A 30 38 0 0 0 84 68" fill="none" stroke={accentColor} strokeWidth="4" strokeLinecap="round" />
-        <g stroke="#94A3B8" strokeWidth="0.7" opacity="0.65">
-          <line x1="42" y1="16" x2="42" y2="80" />
-          <line x1="48" y1="12" x2="48" y2="84" />
-          <line x1="54" y1="10" x2="54" y2="86" />
-          <line x1="60" y1="10" x2="60" y2="86" />
-          <line x1="66" y1="10" x2="66" y2="86" />
-          <line x1="72" y1="12" x2="72" y2="84" />
-          <line x1="78" y1="16" x2="78" y2="80" />
-          <line x1="33" y1="30" x2="87" y2="30" />
-          <line x1="31" y1="38" x2="89" y2="38" />
-          <line x1="30" y1="46" x2="90" y2="46" />
-          <line x1="31" y1="54" x2="89" y2="54" />
-          <line x1="33" y1="62" x2="87" y2="62" />
-          <line x1="38" y1="70" x2="82" y2="70" />
-        </g>
-        <path d="M53 85 L67 85 L63 94 L57 94 Z" fill="#1E293B" />
-        <rect x="58" y="93" width="4" height="34" fill="#334155" />
-        <rect x="58" y="104" width="4" height="8" fill={accentColor} />
-        <path d="M56 126 L64 126 L65 132 L55 132 Z" fill="#1E293B" />
-        <rect x="54.5" y="132" width="11" height="23" rx="2" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.2" />
-        <rect x="54.5" y="152" width="11" height="4" rx="1" fill={accentColor} />
-      </svg>
+      <></>
       <span className="absolute bottom-0 right-0 text-[10px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 bg-white border border-slate-300 text-slate-800 rounded shadow-2xs">
         {brand}
       </span>
