@@ -744,6 +744,10 @@ const inferLevel = (diff: number): RacketItem['level'] =>
 const inferLevelTag = (level: RacketItem['level']): string =>
   level === 'ENTRY' ? '入門好上手' : level === 'MID' ? '進階社團主力' : '高階旗艦';
 
+// --- manual-racket-bindings-start ---
+const MANUAL_CATALOG_BINDINGS: Array<[string, string]> = [["Astrox 88D Pro", "yonex-astrox-88d-pro"], ["Astrox 88 Game", "yonex-astrox-88d-game"], ["白羽刃", "jnice-white-blade"]];
+const MANUAL_DIRECT_IMAGES: Array<[string, string]> = [];
+// --- manual-racket-bindings-end ---
 const buildMergedRacketsDb = (): RacketItem[] => {
   const template = BASE_RACKETS_DB[0];
   const merged = BASE_RACKETS_DB.map((r) => ({ ...r }));
@@ -752,7 +756,28 @@ const buildMergedRacketsDb = (): RacketItem[] => {
     keyToIndex.set(normalizeRacketKey(r.brand, r.name), idx);
   });
 
+  const catalogById = new Map(RACKETS_CATALOG.map((it) => [it.id, it]));
+  const consumedCatalogIds = new Set<string>();
+
+  for (const [nameSubstr, catalogId] of MANUAL_CATALOG_BINDINGS) {
+    const catItem = catalogById.get(catalogId);
+    if (!catItem) continue;
+    const idx = merged.findIndex((r) => r.name.includes(nameSubstr));
+    if (idx !== -1 && !merged[idx].image) {
+      merged[idx].image = catItem.image;
+      consumedCatalogIds.add(catalogId);
+    }
+  }
+
+  for (const [nameSubstr, imgPath] of MANUAL_DIRECT_IMAGES) {
+    const idx = merged.findIndex((r) => r.name.includes(nameSubstr));
+    if (idx !== -1 && !merged[idx].image) {
+      merged[idx].image = imgPath;
+    }
+  }
+
   for (const item of RACKETS_CATALOG) {
+    if (consumedCatalogIds.has(item.id)) continue;
     const key = normalizeRacketKey(item.brand, item.name);
     const existingIdx = keyToIndex.get(key);
     if (existingIdx !== undefined && !merged[existingIdx].image) {
