@@ -466,17 +466,17 @@ export const RACKETS_CATALOG: CatalogRacket[] = [
   },
   {
     "id": "jnice-white-blade",
-    "brand": "Yonex",
-    "series": "Custom",
-    "name": "jnice白羽刃 (White Blade)",
-    "generation": "待補規格",
+    "brand": "JNICE",
+    "series": "AIR KATANA 白羽刃",
+    "name": "JNICE 白羽刃 AIR KATANA GAME",
+    "generation": "GAME 版 (5U/6U)",
     "image": "/rackets/jnice-white-blade.png",
     "stiffnessScore": 5,
-    "headHeavyScore": 5,
+    "headHeavyScore": 4,
     "entryDifficulty": 2,
-    "priceMin": 2500,
-    "priceMax": 3500,
-    "priceRange": "NT$ 2,500–3,500",
+    "priceMin": 2060,
+    "priceMax": 2600,
+    "priceRange": "NT$ 2,060–2,600",
     "stringPairings": [
       {
         "stringName": "Yonex Exbolt 63 (0.63mm)",
@@ -1765,6 +1765,32 @@ export const RACKETS_CATALOG: CatalogRacket[] = [
     ]
   },
   {
+    "id": "yonex-nanoflare-700-tour",
+    "brand": "Yonex",
+    "series": "Nanoflare",
+    "name": "Yonex Nanoflare 700 Tour",
+    "generation": "Tour 版",
+    "image": "/rackets/yonex-nanoflare-700-tour.jpg",
+    "stiffnessScore": 5,
+    "headHeavyScore": 4,
+    "entryDifficulty": 2,
+    "priceMin": 3300,
+    "priceMax": 4000,
+    "priceRange": "NT$ 3,300–4,000",
+    "stringPairings": [
+      {
+        "stringName": "Yonex Exbolt 63 (0.63mm)",
+        "tensionLbs": "23–25",
+        "style": "高彈省力連貫"
+      },
+      {
+        "stringName": "Gosen G-Tone 5",
+        "tensionLbs": "23–25",
+        "style": "清脆擊球回饋"
+      }
+    ]
+  },
+  {
     "id": "yonex-nanoflare-800-pro",
     "brand": "Yonex",
     "series": "Nanoflare",
@@ -1829,32 +1855,6 @@ export const RACKETS_CATALOG: CatalogRacket[] = [
     "priceMin": 2800,
     "priceMax": 3500,
     "priceRange": "NT$ 2,800–3,500",
-    "stringPairings": [
-      {
-        "stringName": "Yonex Exbolt 63 (0.63mm)",
-        "tensionLbs": "23–25",
-        "style": "高彈省力連貫"
-      },
-      {
-        "stringName": "Gosen G-Tone 5",
-        "tensionLbs": "23–25",
-        "style": "清脆擊球回饋"
-      }
-    ]
-  },
-  {
-    "id": "yonex-nf-700-tour",
-    "brand": "Yonex",
-    "series": "Custom",
-    "name": "yonex nf 700 tour",
-    "generation": "待補規格",
-    "image": "/rackets/yonex-nf-700-tour.jpeg",
-    "stiffnessScore": 5,
-    "headHeavyScore": 5,
-    "entryDifficulty": 2,
-    "priceMin": 2500,
-    "priceMax": 3500,
-    "priceRange": "NT$ 2,500–3,500",
     "stringPairings": [
       {
         "stringName": "Yonex Exbolt 63 (0.63mm)",
