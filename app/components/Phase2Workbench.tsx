@@ -365,6 +365,7 @@ export default function Phase2Workbench({ rackets }: { rackets: Phase2RacketLike
                     <th className="py-2 pr-3 font-semibold">球線型號</th>
                     <th className="py-2 pr-3 font-semibold">線徑</th>
                     <th className="py-2 pr-3 font-semibold">特性</th>
+                    <th className="py-2 pr-3 font-semibold">配色（色名＋色塊）</th>
                     <th className="py-2 pr-3 font-semibold">反彈 / 耐打</th>
                     <th className="py-2 font-semibold">參考含穿價</th>
                   </tr>
@@ -376,6 +377,16 @@ export default function Phase2Workbench({ rackets }: { rackets: Phase2RacketLike
                       <td className="py-2.5 pr-3 font-bold">{st.name}</td>
                       <td className="py-2.5 pr-3 tabular-nums">{st.gaugeMm}</td>
                       <td className="py-2.5 pr-3">{st.category}</td>
+                      <td className="py-2.5 pr-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {st.colors.map((c) => (
+                            <span key={c.name} className="inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] text-slate-700">
+                              <span>{c.name}</span>
+                              <span className="inline-block h-3 w-3 shrink-0 rounded-[2px] border border-black/20" style={{ backgroundColor: c.hex }} />
+                            </span>
+                          ))}
+                        </div>
+                      </td>
                       <td className="py-2.5 pr-3 tabular-nums">
                         {st.repulsionScore} / {st.durabilityScore}
                       </td>
