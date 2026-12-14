@@ -746,7 +746,7 @@ const inferLevelTag = (level: RacketItem['level']): string =>
   level === 'ENTRY' ? '入門好上手' : level === 'MID' ? '進階社團主力' : '高階旗艦';
 
 // --- manual-racket-bindings-start ---
-const MANUAL_DIRECT_IMAGES: Array<[string, string]> = [["Astrox 88D Pro", "/rackets/yonex-astrox-88d-pro.jpeg"], ["Astrox 88 Game", "/rackets/yonex-astrox-88d-game.jpg"], ["Arcsaber 7 Play", "/rackets/yonex-arcsaber-7-play.jpeg"], ["Ryuga II Pro", "/rackets/victor-thruster-ryuga-ii-pro.webp"], ["Auraspeed 100X", "/rackets/victor-auraspeed-100x.jpeg"], ["Auraspeed 90K II", "/rackets/victor-auraspeed-90k-ii.webp"], ["Auraspeed 9000", "/rackets/victor-auraspeed-9000.webp"], ["Challenge 9500", "/rackets/victor-challenger-9500.jpeg"], ["白羽刃", "/rackets/jnice-white-blade.png"]];
+const MANUAL_DIRECT_IMAGES: Array<[string, string]> = [["Astrox 88D Pro", "/rackets/yonex-astrox-88d-pro.jpeg"], ["Astrox 88 Game", "/rackets/yonex-astrox-88d-game.jpg"], ["Arcsaber 7 Play", "/rackets/yonex-arcsaber-7-play.jpeg"], ["Ryuga II Pro", "/rackets/victor-thruster-ryuga-ii-pro.webp"], ["Auraspeed 100X", "/rackets/victor-auraspeed-100x.jpeg"], ["Auraspeed 90K II", "/rackets/victor-auraspeed-90k-ii.webp"], ["Auraspeed 9000", "/rackets/victor-auraspeed-9000.webp"], ["Challenge 9500", "/rackets/victor-challenger-9500.jpeg"], ["白羽刃", "/rackets/jnice-white-blade.png"], ["Astrox 88D Pro (第二代)", "/rackets/yonex-astrox-88d-pro-ii.webp"]];
 // --- manual-racket-bindings-end ---
 const buildMergedRacketsDb = (): RacketItem[] => {
   const template = BASE_RACKETS_DB[0];
@@ -802,7 +802,7 @@ const buildMergedRacketsDb = (): RacketItem[] => {
   return merged;
 };
 
-const RACKETS_DB: RacketItem[] = buildMergedRacketsDb();
+const RACKETS_DB: RacketItem[] = /* paimian-gen2-wrap */ ((buildMergedRacketsDb()).filter((_r, _idx, _arr) => !(_r.id === 'yonex-astrox-88d-pro-ii' && _arr.some((_x) => _x.id !== _r.id && _x.name.includes('88D Pro') && _x.name.includes('第二代')))).map((_r) => (_r.name.includes('88D Pro') && (_r.name.includes('第二代') || _r.name.includes('II')) ? { ..._r, image: '/rackets/yonex-astrox-88d-pro-ii.webp' } : _r)));
 
 const STRINGS_DB: StringItem[] = [
   { id: 'yy-66um', brand: 'Yonex', name: 'BG-66 Ultimax (BG66UM)', gauge: '0.65 mm', category: '高彈極速', repulsion: 10, durability: 6, sound: 10, colors: ['耀目白', '螢光黃', '炫彩紅', '冰藍', '櫻花粉', '極光黑'], desc: '全球最受歡迎的高彈細線，擊球金屬音響亮，高遠球與殺球回彈極快。' },
@@ -890,19 +890,19 @@ function IconSliders({ className = 'w-4 h-4' }: { className?: string }) {
 // ==================== 統一規格拍框向量圖 ====================
 function RacketBlueprint({accentColor = '#16382B', brand = 'Yonex', image, name} : { accentColor?: string; brand?: string; image?: string; name?: string }) {
   return (
-    <div className="relative w-28 h-36 mx-auto flex items-center justify-center select-none">
+    <div className="relative w-28 h-36 mx-auto flex items-center justify-center select-none z-0 min-h-0 max-h-full max-w-full overflow-hidden">
       {/* racket-stage-img */}
 {image ? (
-  <div className="racket-stage-box flex h-48 w-full items-center justify-center overflow-hidden p-2 sm:h-52">
+  <div className="racket-stage-box flex h-full w-full min-h-0 max-h-full max-w-full items-center justify-center overflow-hidden p-1.5">
     <img
       src={image}
       alt={name || ''}
-      className="racket-stage-photo h-full w-full object-contain mix-blend-multiply transition-transform duration-300"
+      className="racket-stage-photo block h-full w-full max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300"
       loading="lazy"
     />
   </div>
 ) : (
-  <div className="flex h-48 w-full items-center justify-center text-xs font-medium text-slate-400 sm:h-52">
+  <div className="flex h-full w-full min-h-0 max-h-full items-center justify-center text-xs font-medium text-slate-400">
     暫無實拍圖
   </div>
 )}
@@ -1177,7 +1177,7 @@ export default function PaiMianV3Page() {
               >
                 <span>{item.label}</span>
                 {item.id === 'compare' && compareIds.length > 0 && (
-                  <span className="px-1.5 py-0.2 text-[11px] font-mono bg-emerald-800 text-white rounded-full">
+                  <span className="relative z-20 inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-[#8EC2A9] bg-[#E6F4EC] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#0F3526]">
                     {compareIds.length}
                   </span>
                 )}
@@ -1354,7 +1354,7 @@ export default function PaiMianV3Page() {
                       <div onClick={() => openRacketDetail(racket)} className="cursor-pointer">
                         <div className="bg-slate-50 p-4 border-b border-slate-100 relative">
                           <div className="flex justify-between items-center mb-2">
-                            <span className="text-[11px] font-bold px-2 py-0.5 bg-emerald-800 text-white rounded">
+                            <span className="relative z-20 inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-[#8EC2A9] bg-[#E6F4EC] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#0F3526]">
                               {racket.styleTag}
                             </span>
                             <span className="text-[11px] font-semibold text-slate-600">{racket.generation}</span>
@@ -1925,7 +1925,7 @@ export default function PaiMianV3Page() {
                         <div onClick={() => openRacketDetail(racket)} className="cursor-pointer">
                           <div className="bg-slate-50 p-5 border-b border-slate-100">
                             <div className="flex justify-between items-center mb-2">
-                              <span className="text-[11px] font-bold px-2 py-0.5 bg-emerald-800 text-white rounded">
+                              <span className="relative z-20 inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-[#8EC2A9] bg-[#E6F4EC] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#0F3526]">
                                 {racket.styleTag}
                               </span>
                               <span className="text-xs font-semibold text-slate-600">{racket.generation}</span>
@@ -2167,7 +2167,7 @@ export default function PaiMianV3Page() {
                             {comparedRackets.map((r) => (
                               <th key={r.id} className="p-4 min-w-[230px] align-top">
                                 <div className="flex justify-between items-start mb-2">
-                                  <span className="px-2.5 py-0.5 bg-emerald-800 text-white rounded text-xs font-bold">
+                                  <span className="relative z-20 inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-[#8EC2A9] bg-[#E6F4EC] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#0F3526]">
                                     {r.brand}
                                   </span>
                                   <button
@@ -2681,7 +2681,7 @@ export default function PaiMianV3Page() {
                   <div key={i} className="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-slate-900">{sp.stringName}</span>
-                      <span className="px-2 py-0.5 bg-amber-100 text-amber-950 rounded font-bold text-[10px]">
+                      <span className="relative z-20 inline-flex shrink-0 items-center whitespace-nowrap rounded-md border border-[#8EC2A9] bg-[#E6F4EC] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#0F3526]">
                         {sp.tag}
                       </span>
                     </div>

@@ -27,15 +27,30 @@ body {
 
 /* --- paimian-layout-polish-start --- */
 .racket-stage-box {
-  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.88) 100%);
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
   border-radius: 0.75rem;
+  background: transparent;
 }
 
 .racket-stage-box:hover .racket-stage-photo {
-  transform: scale(1.045);
+  transform: scale(1.04);
 }
 
 .racket-stage-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
   filter: contrast(1.03);
 }
 /* --- paimian-layout-polish-end --- */
