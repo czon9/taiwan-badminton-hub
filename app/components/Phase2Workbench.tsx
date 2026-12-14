@@ -380,9 +380,9 @@ export default function Phase2Workbench({ rackets }: { rackets: Phase2RacketLike
                       <td className="py-2.5 pr-3">
                         <div className="flex flex-wrap gap-1.5">
                           {st.colors.map((c) => (
-                            <span key={c.name} className="inline-flex items-center gap-1 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] text-slate-700">
+                            <span key={c.name} className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-800">
                               <span>{c.name}</span>
-                              <span className="inline-block h-3 w-3 shrink-0 rounded-[2px] border border-black/20" style={{ backgroundColor: c.hex }} />
+                              <span className="inline-block h-3.5 w-3.5 shrink-0 rounded-[3px] border border-slate-400/80" style={{ backgroundColor: c.hex }} />
                             </span>
                           ))}
                         </div>

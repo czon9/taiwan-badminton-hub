@@ -4,6 +4,121 @@ import Phase2Workbench from './components/Phase2Workbench';
 import { RACKETS_CATALOG, type CatalogRacket } from './data/racketsCatalog';
 import { useState } from 'react';
 
+// --- paimian-swatch-helper-start ---
+const PAIMIAN_HEX_TO_NAME: Record<string, string> = {
+  '#FFFFFF': '純白',
+  '#FFFDF7': '奶白',
+  '#F8FAFC': '象牙白',
+  '#F1F5F9': '珍珠白',
+  '#FDE047': '亮黃',
+  '#FEF08A': '淡黃',
+  '#FACC15': '黃色',
+  '#EAB308': '螢光黃',
+  '#D9F99D': '萊姆黃',
+  '#F97316': '橘色',
+  '#FB923C': '亮橘',
+  '#EA580C': '熱力橙',
+  '#DC2626': '紅色',
+  '#EF4444': '亮紅',
+  '#B91C1C': '深紅',
+  '#EC4899': '螢光粉',
+  '#F472B6': '粉紅',
+  '#F9A8D4': '櫻花粉',
+  '#F43F5E': '活力粉',
+  '#2563EB': '寶石藍',
+  '#3B82F6': '藍色',
+  '#1D4ED8': '深藍',
+  '#0EA5E9': '亮藍',
+  '#38BDF8': '水藍',
+  '#7DD3FC': '淺藍',
+  '#06B6D4': '青藍',
+  '#14B8A6': '土耳其藍',
+  '#10B981': '翠綠',
+  '#16A34A': '綠色',
+  '#22C55E': '亮綠',
+  '#4ADE80': '螢光綠',
+  '#84CC16': '青果綠',
+  '#A855F7': '鑽石紫',
+  '#9333EA': '紫色',
+  '#C4B5FD': '薰衣草紫',
+  '#18181B': '黑色',
+  '#000000': '純黑',
+  '#1E293B': '雅黑',
+  '#475569': '深灰',
+  '#64748B': '鐵灰',
+  '#94A3B8': '銀灰',
+  '#D97706': '琥珀金',
+};
+
+const PAIMIAN_NAME_TO_HEX: Record<string, string> = Object.fromEntries(
+  Object.entries(PAIMIAN_HEX_TO_NAME).map(([hex, label]) => [label, hex])
+);
+
+function normalizePaimianHex(raw: string): string | null {
+  const trimmed = raw.trim().toUpperCase();
+  if (/^#[0-9A-F]{6}$/.test(trimmed)) return trimmed;
+  if (/^#[0-9A-F]{3}$/.test(trimmed)) {
+    return (
+      '#' +
+      trimmed[1] +
+      trimmed[1] +
+      trimmed[2] +
+      trimmed[2] +
+      trimmed[3] +
+      trimmed[3]
+    );
+  }
+  if (/^RGB\(/i.test(trimmed)) return raw.trim();
+  return null;
+}
+
+function resolvePaimianSwatch(raw: unknown): { label: string; hex: string } {
+  if (typeof raw === 'string') {
+    const s = raw.trim();
+    const directHex = normalizePaimianHex(s);
+    if (directHex) {
+      return {
+        label: PAIMIAN_HEX_TO_NAME[directHex] ?? directHex,
+        hex: directHex,
+      };
+    }
+    const sepMatch = s.match(/^([^:|#]+)\s*[:|]\s*(#[0-9A-Fa-f]{3,6})$/);
+    if (sepMatch) {
+      const norm = normalizePaimianHex(sepMatch[2]) ?? '#E2E8F0';
+      return { label: sepMatch[1].trim(), hex: norm };
+    }
+    return {
+      label: s || '未標示',
+      hex: PAIMIAN_NAME_TO_HEX[s] ?? '#E2E8F0',
+    };
+  }
+  if (raw && typeof raw === 'object') {
+    const obj = raw as Record<string, unknown>;
+    const strVals = Object.values(obj).filter(
+      (v): v is string => typeof v === 'string' && v.trim().length > 0
+    );
+    let foundHex: string | null = null;
+    for (const v of strVals) {
+      const h = normalizePaimianHex(v);
+      if (h) {
+        foundHex = h;
+        break;
+      }
+    }
+    const foundLabel =
+      strVals.find((v) => !normalizePaimianHex(v))?.trim() ?? null;
+    const finalHex =
+      foundHex ??
+      (foundLabel ? PAIMIAN_NAME_TO_HEX[foundLabel] : undefined) ??
+      '#E2E8F0';
+    const finalLabel =
+      foundLabel ?? PAIMIAN_HEX_TO_NAME[finalHex] ?? finalHex;
+    return { label: finalLabel, hex: finalHex };
+  }
+  return { label: '未標示', hex: '#E2E8F0' };
+}
+// --- paimian-swatch-helper-end ---
+
 interface WeightSpec {
   weight: '3U' | '4U' | '5U';
   balancePoint: string;
@@ -2361,11 +2476,15 @@ export default function PaiMianV3Page() {
                       <div className="pt-2 border-t border-slate-100">
                         <span className="text-xs font-bold text-slate-700 block mb-1.5">可選配色：</span>
                         <div className="flex flex-wrap gap-1.5">
-                          {s.colors.map((c) => (
-                            <span key={c} className="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded text-xs font-medium text-slate-800">
-                              {c}
-                            </span>
-                          ))}
+                          {s.colors.map((_swatchRaw: unknown, _swatchIdx: number) => {
+  const _swatch = resolvePaimianSwatch(_swatchRaw);
+  return (
+    <span key={`${_swatch.label}-${_swatch.hex}-${_swatchIdx}`} data-paimian-color-label="1" className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium leading-none text-slate-800">
+      <span className="whitespace-nowrap">{_swatch.label}</span>
+      <span className="inline-block h-3.5 w-3.5 shrink-0 rounded-[3px] border border-slate-400/80" style={{ backgroundColor: _swatch.hex }} aria-label={_swatch.label} />
+    </span>
+  );
+})}
                         </div>
                       </div>
                     </div>
