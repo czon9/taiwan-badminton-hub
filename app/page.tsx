@@ -1,5 +1,6 @@
 'use client';
 
+import Phase2Workbench from './components/Phase2Workbench';
 import { RACKETS_CATALOG, type CatalogRacket } from './data/racketsCatalog';
 import { useState } from 'react';
 
@@ -2605,7 +2606,7 @@ export default function PaiMianV3Page() {
                 onClick={() => setDetailRacket(null)}
                 className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700"
               >
-                ✕
+                
               </button>
             </div>
 
@@ -2758,7 +2759,7 @@ export default function PaiMianV3Page() {
                 }}
                 className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700"
               >
-                ✕
+                
               </button>
             </div>
 
@@ -2841,6 +2842,8 @@ export default function PaiMianV3Page() {
           </button>
         </div>
       </footer>
-    </div>
+    
+      <Phase2Workbench rackets={RACKETS_DB} />
+</div>
   );
 }

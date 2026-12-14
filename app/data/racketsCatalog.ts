@@ -1557,6 +1557,27 @@ export const RACKETS_CATALOG: CatalogRacket[] = [
     ]
   },
   {
+    "id": "yonex-astrox-88d-pro-ii",
+    "brand": "Yonex",
+    "series": "ASTROX 天斧",
+    "name": "Yonex Astrox 88D Pro II",
+    "generation": "2021 二代 (AX88D-P 駱駝金)",
+    "image": "/rackets/yonex-astrox-88d-pro-ii.webp",
+    "stiffnessScore": 8,
+    "headHeavyScore": 9,
+    "entryDifficulty": 4,
+    "priceMin": 4800,
+    "priceMax": 5400,
+    "priceRange": "NT$ 4,800–5,400",
+    "stringPairings": [
+      {
+        "stringName": "EXBOLT 63",
+        "tensionLbs": "4U 25–27 lbs / 3U 26–28 lbs",
+        "style": "高彈進攻"
+      }
+    ]
+  },
+  {
     "id": "yonex-astrox-88s-pro",
     "brand": "Yonex",
     "series": "Astrox",
