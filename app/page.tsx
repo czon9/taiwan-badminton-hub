@@ -887,10 +887,24 @@ function IconSliders({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 // ==================== 統一規格拍框向量圖 ====================
-function RacketBlueprint({ accentColor = '#16382B', brand = 'Yonex' }: { accentColor?: string; brand?: string }) {
+function RacketBlueprint({accentColor = '#16382B', brand = 'Yonex', image, name} : { accentColor?: string; brand?: string; image?: string; name?: string }) {
   return (
     <div className="relative w-28 h-36 mx-auto flex items-center justify-center select-none">
-      <></>
+      {/* racket-stage-img */}
+{image ? (
+  <div className="racket-stage-box flex h-48 w-full items-center justify-center overflow-hidden p-2 sm:h-52">
+    <img
+      src={image}
+      alt={name || ''}
+      className="racket-stage-photo h-full w-full object-contain mix-blend-multiply transition-transform duration-300"
+      loading="lazy"
+    />
+  </div>
+) : (
+  <div className="flex h-48 w-full items-center justify-center text-xs font-medium text-slate-400 sm:h-52">
+    暫無實拍圖
+  </div>
+)}
       <span className="absolute bottom-0 right-0 text-[10px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 bg-white border border-slate-300 text-slate-800 rounded shadow-2xs">
         {brand}
       </span>
@@ -1254,7 +1268,7 @@ export default function PaiMianV3Page() {
 
                   <div className="flex items-center space-x-4">
                     <div className="w-24 h-28 bg-white rounded-xl p-2 border border-emerald-100 flex items-center justify-center shrink-0">
-                      <RacketBlueprint accentColor="#E11D48" brand="Yonex" />
+                      <RacketBlueprint accentColor="#E11D48" brand="Yonex" image={RACKETS_DB[0]?.image} name={RACKETS_DB[0]?.name} />
                     </div>
                     <div className="space-y-1">
                       <span className="text-xs font-extrabold text-emerald-800">首選全能進攻拍</span>
@@ -1344,23 +1358,12 @@ export default function PaiMianV3Page() {
                             </span>
                             <span className="text-[11px] font-semibold text-slate-600">{racket.generation}</span>
                           </div>
-                          <RacketBlueprint accentColor={racket.accentColor} brand={racket.brand} />
+                          <RacketBlueprint accentColor={racket.accentColor} brand={racket.brand} image={racket.image} name={racket.name} />
                         </div>
 
                         <div className="p-4 space-y-3">
                           <div>
                             <div className="text-xs text-slate-600 font-semibold">{racket.levelTag}</div>
-                            {/* racket-auto-img */}
-                            {racket.image && (
-                              <div className="mb-3 overflow-hidden rounded-lg bg-white p-2">
-                                <img
-                                  src={racket.image}
-                                  alt={racket.name}
-                                  className="h-44 w-full object-contain"
-                                  loading="lazy"
-                                />
-                              </div>
-                            )}
                             <h3 className="font-extrabold text-base text-slate-900 line-clamp-1">{racket.name}</h3>
                           </div>
 
@@ -1743,7 +1746,7 @@ export default function PaiMianV3Page() {
                             </div>
 
                             <div className="bg-slate-50 rounded-xl p-3">
-                              <RacketBlueprint accentColor={c.item.accentColor} brand={c.item.brand} />
+                              <RacketBlueprint accentColor={c.item.accentColor} brand={c.item.brand} image={c.item.image} name={c.item.name} />
                             </div>
 
                             <div>
@@ -1926,7 +1929,7 @@ export default function PaiMianV3Page() {
                               </span>
                               <span className="text-xs font-semibold text-slate-600">{racket.generation}</span>
                             </div>
-                            <RacketBlueprint accentColor={racket.accentColor} brand={racket.brand} />
+                            <RacketBlueprint accentColor={racket.accentColor} brand={racket.brand} image={racket.image} name={racket.name} />
                           </div>
 
                           <div className="p-5 space-y-4">
@@ -1935,17 +1938,6 @@ export default function PaiMianV3Page() {
                                 <div className="text-xs font-semibold text-slate-600">
                                   {racket.series} · {racket.levelTag}
                                 </div>
-                                {/* racket-auto-img */}
-                                {racket.image && (
-                                  <div className="mb-3 overflow-hidden rounded-lg bg-white p-2">
-                                    <img
-                                      src={racket.image}
-                                      alt={racket.name}
-                                      className="h-44 w-full object-contain"
-                                      loading="lazy"
-                                    />
-                                  </div>
-                                )}
                                 <h3 className="text-lg font-extrabold text-slate-900">{racket.name}</h3>
                               </div>
                               <div className="flex gap-1 shrink-0">
@@ -2184,18 +2176,7 @@ export default function PaiMianV3Page() {
                                     移除
                                   </button>
                                 </div>
-                                <RacketBlueprint accentColor={r.accentColor} brand={r.brand} />
-                                {/* racket-auto-img */}
-                                {r.image && (
-                                  <div className="mb-3 overflow-hidden rounded-lg bg-white p-2">
-                                    <img
-                                      src={r.image}
-                                      alt={r.name}
-                                      className="h-44 w-full object-contain"
-                                      loading="lazy"
-                                    />
-                                  </div>
-                                )}
+                                <RacketBlueprint accentColor={r.accentColor} brand={r.brand} image={r.image} name={r.name} />
                                 <div className="text-base font-extrabold text-slate-900 mt-2 text-center">{r.name}</div>
                                 <div className="text-xs text-slate-600 font-semibold text-center">{r.generation}</div>
                               </th>
@@ -2630,7 +2611,7 @@ export default function PaiMianV3Page() {
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
               <div className="sm:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                <RacketBlueprint accentColor={detailRacket.accentColor} brand={detailRacket.brand} />
+                <RacketBlueprint accentColor={detailRacket.accentColor} brand={detailRacket.brand} image={detailRacket.image} name={detailRacket.name} />
               </div>
               <div className="sm:col-span-7 space-y-3">
                 <SegmentedMeter label="中桿硬度" value={detailRacket.stiffnessScore} lowText="偏軟" highText="特硬" />

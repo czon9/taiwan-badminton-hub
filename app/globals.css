@@ -24,3 +24,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* --- paimian-layout-polish-start --- */
+.racket-stage-box {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.88) 100%);
+  border-radius: 0.75rem;
+}
+
+.racket-stage-box:hover .racket-stage-photo {
+  transform: scale(1.045);
+}
+
+.racket-stage-photo {
+  filter: contrast(1.03);
+}
+/* --- paimian-layout-polish-end --- */
