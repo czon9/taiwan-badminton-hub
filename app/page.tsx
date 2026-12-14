@@ -6,53 +6,132 @@ import { useState } from 'react';
 
 // --- paimian-swatch-helper-start ---
 const PAIMIAN_HEX_TO_NAME: Record<string, string> = {
-  '#FFFFFF': '純白',
-  '#FFFDF7': '奶白',
-  '#F8FAFC': '象牙白',
-  '#F1F5F9': '珍珠白',
-  '#FDE047': '亮黃',
-  '#FEF08A': '淡黃',
-  '#FACC15': '黃色',
-  '#EAB308': '螢光黃',
-  '#D9F99D': '萊姆黃',
-  '#F97316': '橘色',
-  '#FB923C': '亮橘',
-  '#EA580C': '熱力橙',
-  '#DC2626': '紅色',
-  '#EF4444': '亮紅',
-  '#B91C1C': '深紅',
-  '#EC4899': '螢光粉',
-  '#F472B6': '粉紅',
-  '#F9A8D4': '櫻花粉',
-  '#F43F5E': '活力粉',
-  '#2563EB': '寶石藍',
-  '#3B82F6': '藍色',
-  '#1D4ED8': '深藍',
-  '#0EA5E9': '亮藍',
-  '#38BDF8': '水藍',
-  '#7DD3FC': '淺藍',
-  '#06B6D4': '青藍',
-  '#14B8A6': '土耳其藍',
-  '#10B981': '翠綠',
-  '#16A34A': '綠色',
-  '#22C55E': '亮綠',
-  '#4ADE80': '螢光綠',
-  '#84CC16': '青果綠',
-  '#A855F7': '鑽石紫',
-  '#9333EA': '紫色',
-  '#C4B5FD': '薰衣草紫',
-  '#18181B': '黑色',
-  '#000000': '純黑',
-  '#1E293B': '雅黑',
-  '#475569': '深灰',
-  '#64748B': '鐵灰',
-  '#94A3B8': '銀灰',
-  '#D97706': '琥珀金',
+  "#FFFFFF": "純白",
+  "#FFFDF7": "奶白",
+  "#F8FAFC": "象牙白",
+  "#F1F5F9": "珍珠白",
+  "#FDE047": "亮黃",
+  "#FEF08A": "檸檬黃",
+  "#F59E0B": "金黃",
+  "#FACC15": "黃色",
+  "#EAB308": "螢光黃",
+  "#D9F99D": "萊姆黃",
+  "#FB923C": "亮橘",
+  "#EA580C": "橘紅",
+  "#F97316": "活力橘",
+  "#DC2626": "火焰紅",
+  "#B91C1C": "寶石紅",
+  "#991B1B": "深紅",
+  "#EF4444": "亮紅",
+  "#EC4899": "螢光粉",
+  "#F9A8D4": "櫻花粉",
+  "#F43F5E": "活力粉",
+  "#FB7185": "玫瑰粉",
+  "#DB2777": "桃紅",
+  "#F472B6": "粉紅",
+  "#2563EB": "寶石藍",
+  "#38BDF8": "天空藍",
+  "#BAE6FD": "冰藍",
+  "#7DD3FC": "淺藍",
+  "#14B8A6": "土耳其藍",
+  "#06B6D4": "湖水藍",
+  "#0EA5E9": "亮藍",
+  "#1D4ED8": "深藍",
+  "#1E3A8A": "藏青",
+  "#10B981": "翠綠",
+  "#6EE7B7": "薄荷綠",
+  "#4ADE80": "螢光綠",
+  "#84CC16": "青果綠",
+  "#A3E635": "萊姆綠",
+  "#22C55E": "亮綠",
+  "#166534": "墨綠",
+  "#16A34A": "綠色",
+  "#A855F7": "鑽石紫",
+  "#C4B5FD": "薰衣草紫",
+  "#6B21A8": "深紫",
+  "#9333EA": "紫色",
+  "#18181B": "石墨黑",
+  "#1E293B": "雅黑",
+  "#000000": "純黑",
+  "#475569": "深灰",
+  "#64748B": "鐵灰",
+  "#94A3B8": "銀灰",
+  "#D97706": "香檳金"
 };
 
-const PAIMIAN_NAME_TO_HEX: Record<string, string> = Object.fromEntries(
-  Object.entries(PAIMIAN_HEX_TO_NAME).map(([hex, label]) => [label, hex])
-);
+const PAIMIAN_NAME_TO_HEX: Record<string, string> = {
+  "純白": "#FFFFFF",
+  "白色": "#FFFFFF",
+  "奶白": "#FFFDF7",
+  "象牙白": "#F8FAFC",
+  "珍珠白": "#F1F5F9",
+  "亮白": "#FFFFFF",
+  "亮黃": "#FDE047",
+  "檸檬黃": "#FEF08A",
+  "淡黃": "#FEF08A",
+  "金黃": "#F59E0B",
+  "黃色": "#FACC15",
+  "螢光黃": "#EAB308",
+  "萊姆黃": "#D9F99D",
+  "亮橘": "#FB923C",
+  "橘紅": "#EA580C",
+  "熱力橙": "#EA580C",
+  "活力橘": "#F97316",
+  "橘色": "#F97316",
+  "橙色": "#F97316",
+  "火焰紅": "#DC2626",
+  "寶石紅": "#B91C1C",
+  "深紅": "#991B1B",
+  "亮紅": "#EF4444",
+  "紅色": "#DC2626",
+  "螢光粉": "#EC4899",
+  "櫻花粉": "#F9A8D4",
+  "活力粉": "#F43F5E",
+  "玫瑰粉": "#FB7185",
+  "桃紅": "#DB2777",
+  "粉紅": "#F472B6",
+  "粉色": "#F472B6",
+  "寶石藍": "#2563EB",
+  "天空藍": "#38BDF8",
+  "水藍": "#38BDF8",
+  "珍珠藍": "#38BDF8",
+  "珊瑚藍": "#38BDF8",
+  "冰藍": "#BAE6FD",
+  "淺藍": "#7DD3FC",
+  "土耳其藍": "#14B8A6",
+  "湖水藍": "#06B6D4",
+  "青藍": "#06B6D4",
+  "亮藍": "#0EA5E9",
+  "深藍": "#1D4ED8",
+  "藏青": "#1E3A8A",
+  "寶藍": "#1D4ED8",
+  "藍色": "#2563EB",
+  "翠綠": "#10B981",
+  "薄荷綠": "#6EE7B7",
+  "螢光綠": "#4ADE80",
+  "青果綠": "#84CC16",
+  "萊姆綠": "#A3E635",
+  "亮綠": "#22C55E",
+  "墨綠": "#166534",
+  "綠色": "#16A34A",
+  "鑽石紫": "#A855F7",
+  "薰衣草紫": "#C4B5FD",
+  "深紫": "#6B21A8",
+  "亮紫": "#A855F7",
+  "紫色": "#9333EA",
+  "石墨黑": "#18181B",
+  "雅黑": "#1E293B",
+  "純黑": "#000000",
+  "黑色": "#18181B",
+  "深灰": "#475569",
+  "鐵灰": "#64748B",
+  "金屬灰": "#64748B",
+  "銀灰": "#94A3B8",
+  "灰色": "#64748B",
+  "香檳金": "#D97706",
+  "琥珀金": "#D97706",
+  "金色": "#D97706"
+};
 
 function normalizePaimianHex(raw: string): string | null {
   const trimmed = raw.trim().toUpperCase();
@@ -72,6 +151,27 @@ function normalizePaimianHex(raw: string): string | null {
   return null;
 }
 
+function guessPaimianHex(label: string): string {
+  if (PAIMIAN_NAME_TO_HEX[label]) return PAIMIAN_NAME_TO_HEX[label];
+  for (const [k, v] of Object.entries(PAIMIAN_NAME_TO_HEX)) {
+    if (label.includes(k) || k.includes(label)) return v;
+  }
+  if (label.includes('白')) return '#FFFFFF';
+  if (label.includes('黃')) return '#FACC15';
+  if (label.includes('橙') || label.includes('橘')) return '#F97316';
+  if (label.includes('粉') || label.includes('桃')) return '#F472B6';
+  if (label.includes('紅')) return '#DC2626';
+  if (label.includes('土耳其')) return '#14B8A6';
+  if (label.includes('青')) return '#06B6D4';
+  if (label.includes('藍')) return '#2563EB';
+  if (label.includes('綠')) return '#16A34A';
+  if (label.includes('紫')) return '#9333EA';
+  if (label.includes('黑')) return '#18181B';
+  if (label.includes('灰') || label.includes('銀')) return '#94A3B8';
+  if (label.includes('金')) return '#D97706';
+  return '#CBD5E1';
+}
+
 function resolvePaimianSwatch(raw: unknown): { label: string; hex: string } {
   if (typeof raw === 'string') {
     const s = raw.trim();
@@ -84,12 +184,12 @@ function resolvePaimianSwatch(raw: unknown): { label: string; hex: string } {
     }
     const sepMatch = s.match(/^([^:|#]+)\s*[:|]\s*(#[0-9A-Fa-f]{3,6})$/);
     if (sepMatch) {
-      const norm = normalizePaimianHex(sepMatch[2]) ?? '#E2E8F0';
+      const norm = normalizePaimianHex(sepMatch[2]) ?? '#CBD5E1';
       return { label: sepMatch[1].trim(), hex: norm };
     }
     return {
-      label: s || '未標示',
-      hex: PAIMIAN_NAME_TO_HEX[s] ?? '#E2E8F0',
+      label: s || '純白',
+      hex: guessPaimianHex(s || '純白'),
     };
   }
   if (raw && typeof raw === 'object') {
@@ -107,15 +207,12 @@ function resolvePaimianSwatch(raw: unknown): { label: string; hex: string } {
     }
     const foundLabel =
       strVals.find((v) => !normalizePaimianHex(v))?.trim() ?? null;
-    const finalHex =
-      foundHex ??
-      (foundLabel ? PAIMIAN_NAME_TO_HEX[foundLabel] : undefined) ??
-      '#E2E8F0';
     const finalLabel =
-      foundLabel ?? PAIMIAN_HEX_TO_NAME[finalHex] ?? finalHex;
+      foundLabel ?? (foundHex ? PAIMIAN_HEX_TO_NAME[foundHex] ?? foundHex : '純白');
+    const finalHex = foundHex ?? guessPaimianHex(finalLabel);
     return { label: finalLabel, hex: finalHex };
   }
-  return { label: '未標示', hex: '#E2E8F0' };
+  return { label: '純白', hex: '#FFFFFF' };
 }
 // --- paimian-swatch-helper-end ---
 
